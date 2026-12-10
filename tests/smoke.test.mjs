@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/portfolio", "/cv", "/now", "/uses", "/contact"];
+const pages = ["/", "/portfolio", "/cv", "/now", "/uses", "/contact", "/login"];
 // Private addresses must never appear on public pages.
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
 
@@ -19,6 +19,21 @@ for (const path of pages) {
 test("health", async () => {
   const res = await fetch(base + "/api/health");
   assert.deepEqual(await res.json(), { ok: true });
+});
+
+// Needs the database: proves migrations ran and the discussion query works.
+for (const path of ["/portfolio", "/now"]) {
+  test(`discussion renders on ${path}`, async () => {
+    const html = await (await fetch(base + path)).text();
+    assert.match(html, /0 comments/);
+    assert.match(html, /Sign in to like or comment/);
+  });
+}
+
+test("auth API answers with no session", async () => {
+  const res = await fetch(base + "/api/auth/get-session");
+  assert.equal(res.status, 200);
+  assert.equal(await res.json(), null);
 });
 
 test("CV PDF is served", async () => {

@@ -1,3 +1,4 @@
+import { Discussion } from "@/components/discussion";
 import type { Metadata } from "next";
 import { projects } from "@/content/projects";
 
@@ -21,6 +22,7 @@ export default function Portfolio() {
           </article>
         ))}
       </div>
+      <Discussion page="/portfolio" />
     </div>
   );
 }

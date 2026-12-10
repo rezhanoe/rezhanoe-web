@@ -14,7 +14,9 @@ No inbound access to the homelab is needed, and no self-hosted runner (those are
 ```sh
 mkdir -p /opt/stacks/rezhanoe-web && cd /opt/stacks/rezhanoe-web
 curl -fsSLO https://raw.githubusercontent.com/rezhanoe/rezhanoe-web/main/deploy/compose.yaml
-echo "BIND_IP=<dev-zone address of this host>" > .env
+curl -fsSL https://raw.githubusercontent.com/rezhanoe/rezhanoe-web/main/.env.example -o .env
+# fill in .env: BIND_IP, DB_PASSWORD and BETTER_AUTH_SECRET (openssl rand -hex 24/32), OWNER_EMAIL, OAuth keys, APPRISE_URL
+chmod 600 .env
 docker compose up -d
 # auto-update
 ( crontab -l 2>/dev/null; echo '*/5 * * * * cd /opt/stacks/rezhanoe-web && docker compose pull -q && docker compose up -d >/dev/null 2>&1' ) | crontab -
@@ -25,6 +27,10 @@ The GHCR package must be **public** (GitHub → Packages → rezhanoe-web → Pa
 ## Proxy
 
 In Nginx Proxy Manager add a Proxy Host: domain `rezhanoe.com` (and `www.rezhanoe.com` if wanted), scheme `http`, forward to the Docker host's dev-zone address, port `3200`, Websockets on. The tunnel already sends `*.rezhanoe.com` to NPM.
+
+## Backup
+
+The only state is the `db-data` volume (users, comments, likes). `docker exec rezhanoe-web-db pg_dump -U web web > backup.sql`
 
 ## Rollback
 

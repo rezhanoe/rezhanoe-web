@@ -8,7 +8,9 @@ Personal site of Rezha Nugraha: profile, portfolio, CV, now and uses pages. Buil
 
 ```sh
 npm ci
+cp .env.example .env    # needs a Postgres for comments; pages work without one
 npm run dev            # http://localhost:3000
+npm run test:unit
 ```
 
 Test the production build the way CI does:
@@ -33,4 +35,5 @@ npm test                                 # smoke test: every page 200, no privat
 ## Docs
 
 - [Deploy](docs/deploy.md)
+- [Auth, comments, likes](docs/auth.md)
 - [Roadmap](docs/roadmap.md)

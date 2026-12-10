@@ -1,3 +1,4 @@
+import { Discussion } from "@/components/discussion";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Now" };
@@ -17,6 +18,7 @@ export default function Now() {
       <ul className="list-disc space-y-2 pl-5 marker:text-accent">
         {now.map((n) => <li key={n}>{n}</li>)}
       </ul>
+      <Discussion page="/now" />
     </div>
   );
 }

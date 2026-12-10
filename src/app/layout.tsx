@@ -52,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span className="mr-auto">© {profile.name}</span>
             <a href={profile.links.linkedin} className="hover:text-foreground">LinkedIn</a>
             <a href={profile.links.github} className="hover:text-foreground">GitHub</a>
+            <Link href="/login" className="hover:text-foreground">Sign in</Link>
           </div>
         </footer>
       </body>

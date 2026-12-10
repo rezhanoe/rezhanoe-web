@@ -21,6 +21,15 @@ jobs:
     permissions:
       contents: read
       packages: write
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: web
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: web
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U web" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,11 +40,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run test:unit
       - run: npx next typegen && npx tsc --noEmit
 
       # Test the exact image that ships.
       - run: docker build -t "$IMAGE:ci" .
-      - run: docker run -d --name web -p 3000:3000 "$IMAGE:ci"
+      - run: >
+          docker run -d --name web --network host
+          -e DATABASE_URL=postgres://web:ci@localhost:5432/web
+          -e BETTER_AUTH_SECRET=ci-only-secret-not-used-anywhere-else
+          -e BETTER_AUTH_URL=http://localhost:3000
+          "$IMAGE:ci"
       - run: timeout 60 sh -c 'until curl -fs localhost:3000/api/health; do sleep 1; done'
       - run: npm test
       - if: failure()
