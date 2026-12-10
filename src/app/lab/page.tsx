@@ -12,7 +12,10 @@ import { NoteForm } from "./note-form";
 export const metadata: Metadata = { title: "Lab", robots: { index: false, follow: false } };
 
 // Written every few minutes by a cron on the Docker host: name<TAB>image<TAB>state<TAB>status per line.
-const INVENTORY = process.env.LAB_INVENTORY ?? "/app/lab/inventory.tsv";
+const LAB_DIR = process.env.LAB_DIR ?? "/app/lab";
+const INVENTORY = `${LAB_DIR}/inventory.tsv`;
+// Written by a cron on the Proxmox host: vmid<TAB>type<TAB>name<TAB>status<TAB>memory per line.
+const PROXMOX = `${LAB_DIR}/proxmox.tsv`;
 
 export default function Lab() {
   return (
@@ -32,11 +35,27 @@ async function LabBody() {
   if (!isOwner(session?.user)) {
     return <Panel><p className="p-4 text-muted-foreground">This area is private.</p></Panel>;
   }
-  const [notes, inventory] = await Promise.all([db.select().from(labNote).orderBy(desc(labNote.createdAt)), readInventory()]);
+  const [notes, inventory, guests] = await Promise.all([db.select().from(labNote).orderBy(desc(labNote.createdAt)), readTsv(INVENTORY), readTsv(PROXMOX)]);
   const runbooks = notes.filter((n) => n.kind === "runbook");
   const changelog = notes.filter((n) => n.kind === "changelog");
   return (
     <>
+      <Panel title="Proxmox guests" action={guests && <span className="font-mono text-xs text-muted-foreground">updated {guests.updated.toISOString().slice(0, 16).replace("T", " ")} UTC</span>}>
+        {guests ? (
+          <ul className="divide-y divide-line text-sm">
+            {guests.rows.map(([vmid, type, name, status, mem]) => (
+              <li key={vmid} className="grid grid-cols-[3.5rem_1fr_auto] items-center gap-3 p-3">
+                <span className="font-mono text-xs text-muted-foreground">{type} {vmid}</span>
+                <span className="font-medium">{name}</span>
+                <span className="font-mono text-xs"><span className={`mr-2 inline-block size-2 rounded-full ${status === "running" ? "bg-emerald-500" : "bg-accent-2"}`} aria-hidden />{status} · {mem}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="p-4 text-sm text-muted-foreground">No Proxmox list yet. The host cron writes {PROXMOX}.</p>
+        )}
+      </Panel>
+      <Divider />
       <Panel title="Containers" action={inventory && <span className="font-mono text-xs text-muted-foreground">updated {inventory.updated.toISOString().slice(0, 16).replace("T", " ")} UTC</span>}>
         {inventory ? (
           <div className="overflow-x-auto">
@@ -45,7 +64,7 @@ async function LabBody() {
                 <tr className="border-b border-line"><th className="p-3">Name</th><th className="p-3">Image</th><th className="p-3">Status</th></tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {inventory.rows.map((r) => (
+                {inventory.rows.map(([name, image, state, status]) => ({ name, image, state, status })).map((r) => (
                   <tr key={r.name}>
                     <td className="p-3 font-medium">{r.name}</td>
                     <td className="p-3 font-mono text-xs text-muted-foreground">{r.image}</td>
@@ -94,13 +113,10 @@ function Notes({ title, notes }: { title: string; notes: (typeof labNote.$inferS
   );
 }
 
-async function readInventory() {
+async function readTsv(path: string) {
   try {
-    const [text, info] = await Promise.all([readFile(/* turbopackIgnore: true */ INVENTORY, "utf8"), stat(/* turbopackIgnore: true */ INVENTORY)]);
-    const rows = text.trim().split("\n").filter(Boolean).map((line) => {
-      const [name, image, state, status] = line.split("\t");
-      return { name, image, state, status };
-    });
+    const [text, info] = await Promise.all([readFile(/* turbopackIgnore: true */ path, "utf8"), stat(/* turbopackIgnore: true */ path)]);
+    const rows = text.trim().split("\n").filter(Boolean).map((line) => line.split("\t"));
     return { rows, updated: info.mtime };
   } catch {
     return null; // no file yet
