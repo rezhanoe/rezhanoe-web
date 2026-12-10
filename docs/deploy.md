@@ -24,7 +24,7 @@ The GHCR package must be **public** (GitHub → Packages → rezhanoe-web → Pa
 
 ## Proxy
 
-In Nginx Proxy Manager add a Proxy Host: domain `new.rezhanoe.com` (later `rezhanoe.com`), scheme `http`, forward to the Docker host's dev-zone address, port `3200`, Websockets on. The tunnel already sends `*.rezhanoe.com` to NPM.
+In Nginx Proxy Manager add a Proxy Host: domain `rezhanoe.com` (and `www.rezhanoe.com` if wanted), scheme `http`, forward to the Docker host's dev-zone address, port `3200`, Websockets on. The tunnel already sends `*.rezhanoe.com` to NPM.
 
 ## Rollback
 
