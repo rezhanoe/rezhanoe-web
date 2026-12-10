@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { ThemeToggle } from "./theme-toggle";
@@ -16,7 +17,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 bg-background/90 px-2 pt-1 backdrop-blur">
       <div className="screen-line-top screen-line-bottom mx-auto flex h-13 max-w-3xl items-center gap-1 border-x border-line pr-2 pl-4">
         <Link href="/" aria-label="Home" className="mr-auto flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid size-7 place-items-center rounded-md bg-navy text-sm font-bold text-accent ring-1 ring-accent/40">RN</span>
+          <Image src="/logo.png" alt="" width={28} height={28} priority className="size-7" />
           <span className="max-sm:hidden">{profile.name}</span>
         </Link>
         <nav className="flex items-center overflow-x-auto text-sm">
