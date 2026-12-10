@@ -13,7 +13,7 @@ export const profile = {
   links: {
     linkedin: "https://www.linkedin.com/in/rezhanoe",
     github: "https://github.com/rezhanoe",
-    whatsapp: "https://wa.me/628985544553",
+    whatsapp: "https://wa.me/628984455443",
   },
   summary:
     "I build and validate GxP systems in pharmaceutical manufacturing at Kalbe Group: weighing, laboratory and ERP applications connected to Oracle ERP, Blue Yonder and serialization partners through APIs, ETL and message queues. Outside work I run a Proxmox homelab with a self-hosted LLM gateway, and I am moving into AI engineering.",

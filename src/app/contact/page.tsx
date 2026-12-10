@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Contact" };
 export default function Contact() {
   const items = [
     { icon: Linkedin, label: "LinkedIn", text: "linkedin.com/in/rezhanoe", href: profile.links.linkedin },
-    { icon: Whatsapp, label: "WhatsApp", text: "+62 898-5544-553", href: profile.links.whatsapp },
+    { icon: Whatsapp, label: "WhatsApp", text: "+62 898-4455-443", href: profile.links.whatsapp },
     { icon: Mail, label: "Email", text: profile.email, href: `mailto:${profile.email}` },
     { icon: Github, label: "GitHub", text: "github.com/rezhanoe", href: profile.links.github },
   ];
