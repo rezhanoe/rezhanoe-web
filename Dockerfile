@@ -3,7 +3,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+# Shown in the footer colophon.
+ARG GIT_SHA=dev
+ARG BUILD_DATE
+ENV NEXT_TELEMETRY_DISABLED=1 GIT_SHA=$GIT_SHA BUILD_DATE=$BUILD_DATE
 RUN npm run build
 
 FROM node:24-alpine

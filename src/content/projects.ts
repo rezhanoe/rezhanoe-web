@@ -1,31 +1,56 @@
+// Ordered by impact; the home page shows the first four. `result` is the outcome line, keep it measurable.
 export const projects = [
   {
     name: "Electronic Weighing System (eWS)",
+    result: "Passed PQ two weeks after go-live",
     tags: ["C#", "SQL Server", "Oracle ERP", "SPC", "GxP"],
     summary:
-      "Weighing, dispensing and check-weighing for two pharma plants: digital line clearance, system-generated labels, SPC control limits and an Oracle ERP interface. Validated per GAMP 5.",
+      "System owner for weighing, dispensing and check-weighing at two pharma plants: digital line clearance, system-generated labels, SPC control limits, and one-transaction rollback in the dispensing layer. Presented at PMSC XI (2026).",
+  },
+  {
+    name: "ERP and supply-chain integration",
+    result: "Oracle ERP live ahead of target",
+    tags: ["Oracle ERP", "Blue Yonder", "ETL", "XML / JSON"],
+    summary:
+      "Interfaces between plant systems and Oracle ERP, Blue Yonder, a serialization vendor and the group's procurement portal, with monitoring and recovery for failed transfers. Supported the site's Oracle ERP go-live in March 2024.",
   },
   {
     name: "eTesting laboratory platform",
+    result: "Phase 1 shipped on the planned date",
     tags: ["ASP.NET Core", "Next.js", "RabbitMQ", "REST"],
-    summary: "Laboratory testing platform. Phase 1 shipped on plan in May 2026; Phase 2 integrates with Oracle over REST and RabbitMQ.",
+    summary: "Laboratory testing platform. Phase 1 went live in May 2026; Phase 2 integrates with Oracle over REST and RabbitMQ.",
   },
   {
     name: "Homelab AI gateway",
+    result: "One endpoint for every model",
     tags: ["LiteLLM", "Docker", "Proxmox", "Postgres"],
     summary:
-      "One OpenAI-compatible endpoint in front of several models, with JSON logs and usage tracking in Postgres, behind a zero-trust edge.",
+      "An OpenAI-compatible endpoint in front of several models, with JSON logs and usage tracking in Postgres, behind a zero-trust edge.",
+  },
+  {
+    name: "Production database migration",
+    result: "Tuned and migrated in 27 days",
+    tags: ["SQL Server", "T-SQL", "Performance"],
+    summary: "Moved the site ERP's production SQL Server: query plans, indexes, fragmentation and automatic deadlock release.",
+  },
+  {
+    name: "Six validated GxP applications",
+    result: "URS to IQ/OQ/PQ, six times",
+    tags: ["CSV", "GAMP 5", ".NET"],
+    summary: "In-house manufacturing applications at Kalbe Corporate IT, each taken through the full validation lifecycle.",
   },
   {
     name: "labkit",
+    result: "21 automated tests",
     tags: ["Python", "Testing", "Docker"],
     summary:
-      "Python toolkit with 21 automated tests: a Docker Compose linter, a model-evaluation harness with 95% Wilson confidence intervals, network-zone policy probes and a readiness board.",
+      "A Docker Compose linter, a model-evaluation harness with 95% Wilson confidence intervals, network-zone policy probes and a readiness board.",
   },
   {
     name: "rezhanoe.com (this site)",
+    result: "Every commit tested, then shipped",
     tags: ["Next.js", "TypeScript", "GitHub Actions", "Docker"],
-    summary: "Built in public: CI builds a container image, the homelab pulls it, and a Cloudflare Tunnel serves it.",
+    summary: "Built in public: CI tests the container image, the homelab pulls it, and a Cloudflare Tunnel serves it.",
     href: "https://github.com/rezhanoe/rezhanoe-web",
   },
 ];

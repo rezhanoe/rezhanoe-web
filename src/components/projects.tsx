@@ -1,8 +1,8 @@
-import { ArrowUpRight, FlaskConical, Network, Scale, Server, Wrench, Globe } from "lucide-react";
+import { ArrowUpRight, Bot, Database, FlaskConical, Globe, Network, Scale, ShieldCheck, Wrench } from "lucide-react";
 import { projects } from "@/content/projects";
 import { Tag } from "./panel";
 
-const icons = [Scale, FlaskConical, Network, Wrench, Globe, Server];
+const icons = [Scale, Network, FlaskConical, Bot, Database, ShieldCheck, Wrench, Globe];
 
 export function Projects({ limit }: { limit?: number }) {
   return (
@@ -16,7 +16,11 @@ export function Projects({ limit }: { limit?: number }) {
               <h3 className="flex-1 font-semibold leading-snug">{p.name}</h3>
               {p.href && <ArrowUpRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-2" />}
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
+            <p className="mt-3 flex items-center gap-2 text-sm font-medium text-accent-strong dark:text-accent">
+              <span className="size-1.5 rounded-full bg-accent-2" aria-hidden />
+              {p.result}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
           </>
         );

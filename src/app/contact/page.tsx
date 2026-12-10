@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import { profile } from "@/content/profile";
-import { Github, Linkedin } from "@/components/brand-icons";
+import { Github, Linkedin, Whatsapp } from "@/components/brand-icons";
 import { Divider, PageTitle, Panel } from "@/components/panel";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -9,12 +9,13 @@ export const metadata: Metadata = { title: "Contact" };
 export default function Contact() {
   const items = [
     { icon: Linkedin, label: "LinkedIn", text: "linkedin.com/in/rezhanoe", href: profile.links.linkedin },
+    { icon: Whatsapp, label: "WhatsApp", text: "+62 898-5544-553", href: profile.links.whatsapp },
     { icon: Mail, label: "Email", text: profile.email, href: `mailto:${profile.email}` },
     { icon: Github, label: "GitHub", text: "github.com/rezhanoe", href: profile.links.github },
   ];
   return (
     <>
-      <PageTitle title="Contact" lead={`${profile.openTo}. LinkedIn is the fastest way to reach me.`} />
+      <PageTitle title="Contact" lead={`${profile.openTo}. LinkedIn or WhatsApp is the fastest way to reach me.`} />
       <Divider />
       <Panel>
         <ul className="divide-y divide-line">

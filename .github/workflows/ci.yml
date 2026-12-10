@@ -44,7 +44,7 @@ jobs:
       - run: npx next typegen && npx tsc --noEmit
 
       # Test the exact image that ships.
-      - run: docker build -t "$IMAGE:ci" .
+      - run: docker build --build-arg GIT_SHA="${GITHUB_SHA::7}" --build-arg BUILD_DATE="$(date -u +%F)" -t "$IMAGE:ci" .
       - run: >
           docker run -d --name web --network host
           -e DATABASE_URL=postgres://web:ci@localhost:5432/web

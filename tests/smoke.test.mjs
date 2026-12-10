@@ -36,6 +36,10 @@ test("auth API answers with no session", async () => {
   assert.equal(await res.json(), null);
 });
 
+test("contact lists WhatsApp", async () => {
+  assert.match(await (await fetch(base + "/contact")).text(), /wa\.me\/628985544553/);
+});
+
 test("CV is a page, not a public PDF", async () => {
   assert.equal((await fetch(base + "/cv.pdf")).status, 404);
 });

@@ -65,6 +65,16 @@ export default function Home() {
       </Panel>
       <Divider />
 
+      <section aria-labelledby="integrates" className="border-x border-line">
+        <h2 id="integrates" className="screen-line-bottom py-3 text-center font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">Systems I connect</h2>
+        <ul className="grid grid-cols-2 sm:grid-cols-3">
+          {profile.integrates.map((s) => (
+            <li key={s} className="grid h-20 place-items-center border-line text-center text-lg font-semibold tracking-tight text-foreground/80 transition-colors hover:bg-tint hover:text-foreground max-sm:odd:border-r max-sm:nth-[-n+4]:border-b sm:not-nth-[3n]:border-r sm:nth-[-n+3]:border-b">{s}</li>
+          ))}
+        </ul>
+      </section>
+      <Divider />
+
       <Panel title="Experience" action={<Link href="/cv" className="link text-sm text-muted-foreground">Full CV</Link>}>
         <Experience />
       </Panel>
@@ -104,7 +114,7 @@ export default function Home() {
         <Link href="/contact" className="group flex items-center justify-between gap-4 bg-navy p-6 text-white transition hover:bg-[#13254a]">
           <span>
             <span className="block text-xl font-semibold">Hiring for integration or applied AI?</span>
-            <span className="block text-sm text-white/70">LinkedIn is the fastest way to reach me.</span>
+            <span className="block text-sm text-white/70">LinkedIn or WhatsApp is the fastest way to reach me.</span>
           </span>
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-navy transition group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
         </Link>
