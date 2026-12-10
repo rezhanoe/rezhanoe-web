@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: `${profile.name} · ${profile.role}`, template: `%s · ${profile.name}` },
   description: profile.summary,
-  openGraph: { type: "profile", siteName: profile.name, images: [profile.photo] },
+  openGraph: { type: "profile", siteName: profile.name },
 };
 
 export const viewport: Viewport = {

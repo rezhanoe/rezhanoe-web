@@ -19,6 +19,8 @@ function Network({ className }: { className?: string }) {
   );
 }
 
+const avatar = "size-24 rounded-full object-cover ring-2 ring-accent ring-offset-2 ring-offset-background sm:size-32";
+
 export function ProfileHeader() {
   const [first, second] = profile.tagline;
   return (
@@ -43,7 +45,9 @@ export function ProfileHeader() {
 
       <div className="flex border-t border-line">
         <div className="shrink-0 border-r border-line p-2">
-          <Image src={profile.photo} alt={`Photo of ${profile.name}`} width={128} height={128} priority className="size-24 rounded-full object-cover ring-2 ring-accent ring-offset-2 ring-offset-background sm:size-32" />
+          {/* Both render; CSS shows the one for the theme, so there is no flash on load. */}
+          <Image src={profile.photo.light} alt={`Photo of ${profile.name}`} width={128} height={128} priority className={`${avatar} dark:hidden`} />
+          <Image src={profile.photo.dark} alt={`Photo of ${profile.name}`} width={128} height={128} priority className={`${avatar} hidden dark:block`} />
         </div>
         <div className="flex min-w-0 flex-1 flex-col justify-end">
           <div className="flex items-center gap-2 px-4 pb-2">

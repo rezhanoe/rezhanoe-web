@@ -7,7 +7,8 @@ export const profile = {
   location: "Bekasi (Greater Jakarta), Indonesia",
   employer: "Kalbe Group",
   openTo: "Open to Solution, Integration and AI engineering roles, including relocation",
-  photo: "/profile.jpg", // put the file in /public
+  // One per theme, same pose; files in /public. The share image is src/app/opengraph-image.jpg.
+  photo: { light: "/profile-light.jpg", dark: "/profile-dark.jpg" },
   email: "rezhanoe@yahoo.com",
   siteUrl: "https://rezhanoe.com",
   links: {
