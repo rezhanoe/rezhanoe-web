@@ -2,7 +2,7 @@
 
 import { authClient } from "@/lib/auth-client";
 
-const btn = "rounded border border-line px-3 py-1.5 text-sm hover:border-accent";
+const btn = "rounded-md border border-line bg-card px-3 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent active:scale-95";
 
 export function SignInButtons({ callbackURL, passkey = false }: { callbackURL: string; passkey?: boolean }) {
   return (

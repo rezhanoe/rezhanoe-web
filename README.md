@@ -2,6 +2,8 @@
 
 Personal site of Rezha Nugraha: profile, portfolio, CV, now and uses pages. Built in public, in stages.
 
+**Design:** brand colours from my LinkedIn banner and CV (navy, amber, orange); the ruled-column layout is adapted from [chanhdai.com](https://github.com/ncdai/chanhdai.com) (MIT).
+
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Docker · GitHub Actions → GHCR → homelab behind a Cloudflare Tunnel.
 
 ## Run

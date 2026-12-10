@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Divider, PageTitle, Panel } from "@/components/panel";
 
 export const metadata: Metadata = { title: "Uses" };
 
@@ -17,16 +18,19 @@ const uses: Record<string, string[]> = {
 
 export default function Uses() {
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold">Uses</h1>
+    <>
+      <PageTitle title="Uses" lead="The hardware and software behind my homelab and daily work." />
       {Object.entries(uses).map(([group, items]) => (
-        <section key={group}>
-          <h2 className="mb-2 font-semibold">{group}</h2>
-          <ul className="list-disc space-y-1 pl-5 text-sm marker:text-accent">
-            {items.map((i) => <li key={i}>{i}</li>)}
-          </ul>
-        </section>
+        <div key={group}>
+          <Divider />
+          <Panel title={group}>
+            <ul className="divide-y divide-line text-sm">
+              {items.map((i) => <li key={i} className="flex gap-3 px-4 py-3"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-2" aria-hidden />{i}</li>)}
+            </ul>
+          </Panel>
+        </div>
       ))}
-    </div>
+      <div className="h-6 border-x border-line" aria-hidden />
+    </>
   );
 }

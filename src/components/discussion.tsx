@@ -11,8 +11,8 @@ import { SignInButtons } from "./sign-in";
 // Likes and comments for one page. Dynamic, so it streams in after the static page.
 export function Discussion({ page }: { page: string }) {
   return (
-    <section className="mt-16 border-t border-line pt-8" aria-label="Discussion">
-      <Suspense fallback={<p className="text-sm text-muted">Loading comments…</p>}>
+    <section className="screen-line-top screen-line-bottom border-x border-line p-4" aria-label="Discussion">
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading comments…</p>}>
         <DiscussionBody page={page} />
       </Suspense>
     </section>
@@ -39,24 +39,24 @@ async function DiscussionBody({ page }: { page: string }) {
       <div className="flex items-center gap-4">
         <form action={toggleLike}>
           <input type="hidden" name="page" value={page} />
-          <button disabled={!me} aria-pressed={liked.length > 0} className="rounded border border-line px-3 py-1.5 text-sm enabled:hover:border-accent disabled:opacity-60" title={me ? "Like" : "Sign in to like"}>
+          <button disabled={!me} aria-pressed={liked.length > 0} className="rounded-md border border-line bg-card px-3 py-1.5 text-sm transition enabled:hover:border-accent enabled:active:scale-95 disabled:opacity-60 aria-pressed:border-accent-2 aria-pressed:text-accent-2" title={me ? "Like" : "Sign in to like"}>
             {liked.length > 0 ? "♥" : "♡"} {likes}
           </button>
         </form>
-        <h2 className="font-semibold">{`${comments.length} ${comments.length === 1 ? "comment" : "comments"}`}</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{`${comments.length} ${comments.length === 1 ? "comment" : "comments"}`}</h2>
       </div>
 
       <ul className="space-y-4">
         {comments.map((c) => (
-          <li key={c.id} className="rounded border border-line bg-card p-4">
+          <li key={c.id} className="rounded-lg border border-line bg-card p-4">
             <div className="flex items-baseline gap-2 text-sm">
               <span className="font-medium">{c.name}</span>
-              {isOwner(c) && <span className="rounded bg-accent px-1.5 text-xs text-background">author</span>}
-              <time className="mr-auto text-xs text-muted" dateTime={c.createdAt.toISOString()}>{c.createdAt.toISOString().slice(0, 10)}</time>
+              {isOwner(c) && <span className="rounded bg-accent px-1.5 text-xs font-medium text-navy">author</span>}
+              <time className="mr-auto text-xs text-muted-foreground" dateTime={c.createdAt.toISOString()}>{c.createdAt.toISOString().slice(0, 10)}</time>
               {(owner || me?.id === c.userId) && (
                 <form action={deleteComment}>
                   <input type="hidden" name="id" value={c.id} />
-                  <button className="text-xs text-muted hover:text-accent">Delete</button>
+                  <button className="text-xs text-muted-foreground hover:text-accent-2">Delete</button>
                 </form>
               )}
             </div>
@@ -67,7 +67,7 @@ async function DiscussionBody({ page }: { page: string }) {
 
       {me ? <CommentForm page={page} /> : (
         <div className="space-y-2">
-          <p className="text-sm text-muted">Sign in to like or comment. Only your name is shown.</p>
+          <p className="text-sm text-muted-foreground">Sign in to like or comment. Only your name is shown.</p>
           <SignInButtons callbackURL={page} />
         </div>
       )}

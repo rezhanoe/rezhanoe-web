@@ -1,58 +1,55 @@
 import type { Metadata } from "next";
-import { education, experience, recognition, skills } from "@/content/cv";
+import { Download } from "lucide-react";
+import { education, recognition, skills } from "@/content/cv";
+import { Divider, PageTitle, Panel, Tag } from "@/components/panel";
+import { Experience } from "@/components/experience";
 
 export const metadata: Metadata = { title: "CV" };
 
 export default function CV() {
   return (
-    <div className="space-y-10">
-      <div className="flex flex-wrap items-center gap-4">
-        <h1 className="mr-auto text-3xl font-bold">Experience</h1>
-        <a href="/cv.pdf" download className="rounded bg-foreground px-4 py-2 text-sm text-background">Download PDF</a>
-      </div>
-
-      <section className="space-y-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent">Kalbe Group · Cikarang, Indonesia · 2015 – present</p>
-        {experience.map((job) => (
-          <article key={job.period}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-semibold">{job.title}</h2>
-              <span className="text-sm text-muted">{job.period}</span>
-            </div>
-            <p className="text-sm italic text-muted">{job.org}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm marker:text-accent">
-              {job.points.map((pt) => <li key={pt}>{pt}</li>)}
-            </ul>
-          </article>
-        ))}
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Skills</h2>
-        <dl className="space-y-3">
+    <>
+      <PageTitle title="Curriculum vitae" lead="Eleven years of GxP manufacturing IT at Kalbe Group, from business analyst to system owner." />
+      <Panel>
+        <a href="/cv.pdf" download className="group flex items-center gap-3 p-4 transition hover:bg-tint">
+          <span className="grid size-10 place-items-center rounded-lg bg-accent text-navy transition group-hover:-translate-y-0.5"><Download className="size-5" /></span>
+          <span>
+            <span className="block font-medium">Download the PDF</span>
+            <span className="block font-mono text-xs text-muted-foreground">Rezha_Nugraha_CV.pdf · 2 pages</span>
+          </span>
+        </a>
+      </Panel>
+      <Divider />
+      <Panel title="Experience">
+        <Experience openFirst={false} />
+      </Panel>
+      <Divider />
+      <Panel title="Skills">
+        <dl className="divide-y divide-line">
           {Object.entries(skills).map(([group, items]) => (
-            <div key={group}>
+            <div key={group} className="grid gap-2 p-4 sm:grid-cols-[11rem_1fr]">
               <dt className="text-sm font-medium">{group}</dt>
-              <dd className="mt-1 flex flex-wrap gap-1.5">
-                {items.map((s) => <span key={s} className="rounded bg-line px-2 py-0.5 text-xs">{s}</span>)}
-              </dd>
+              <dd className="flex flex-wrap gap-1.5">{items.map((s) => <Tag key={s}>{s}</Tag>)}</dd>
             </div>
           ))}
         </dl>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Education</h2>
-        <p className="font-medium">{education.degree}</p>
-        <p className="text-sm text-muted">{education.school} · {education.period}</p>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Speaking & recognition</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm marker:text-accent">
-          {recognition.map((r) => <li key={r}>{r}</li>)}
+      </Panel>
+      <Divider />
+      <Panel title="Education">
+        <div className="p-4">
+          <p className="font-medium">{education.degree}</p>
+          <p className="text-sm text-muted-foreground">{education.school} · {education.period}</p>
+        </div>
+      </Panel>
+      <Divider />
+      <Panel title="Speaking & recognition">
+        <ul className="space-y-2 p-4 text-sm">
+          {recognition.map((r) => (
+            <li key={r} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-2" aria-hidden />{r}</li>
+          ))}
         </ul>
-      </section>
-    </div>
+      </Panel>
+      <div className="h-6 border-x border-line" aria-hidden />
+    </>
   );
 }

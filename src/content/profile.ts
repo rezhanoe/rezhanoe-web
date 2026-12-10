@@ -1,8 +1,12 @@
 // Edit this file to change what the home page shows. No code changes needed.
 export const profile = {
   name: "Rezha Nugraha",
-  headline: "Software & Integration Engineer · on the path to AI Engineering",
+  role: "Software & Integration Engineer",
+  headline: "Pharma manufacturing systems · Integration · Applied AI",
+  tagline: ["Systems you can validate.", "Integrations you can trust."], // same as the LinkedIn banner
   location: "Bekasi (Greater Jakarta), Indonesia",
+  employer: "Kalbe Group",
+  openTo: "Open to Solution, Integration and AI engineering roles, including relocation",
   photo: "/profile.jpg", // put the file in /public
   email: "rezhanoe@yahoo.com",
   siteUrl: "https://rezhanoe.com",
@@ -11,11 +15,12 @@ export const profile = {
     github: "https://github.com/rezhanoe",
   },
   summary:
-    "11 years building and validating GxP systems in pharmaceutical manufacturing at Kalbe Group: weighing, laboratory and ERP applications connected to Oracle ERP, Blue Yonder and serialization partners through APIs, ETL and message queues. Now I run a Proxmox homelab with a self-hosted LLM gateway, and I am moving into AI engineering.",
+    "I build and validate GxP systems in pharmaceutical manufacturing at Kalbe Group: weighing, laboratory and ERP applications connected to Oracle ERP, Blue Yonder and serialization partners through APIs, ETL and message queues. Outside work I run a Proxmox homelab with a self-hosted LLM gateway, and I am moving into AI engineering.",
+  stack: [".NET (C#)", "SQL Server", "RabbitMQ", "REST APIs", "SPC", "CSV / GAMP 5"],
   stats: [
-    { value: "11+ yrs", label: "GxP manufacturing IT" },
+    { value: "11+ yrs", label: "pharma manufacturing IT" },
     { value: "2 sites", label: "run the weighing system I own" },
-    { value: "100%", label: "incidents resolved within 24 h (2026)" },
+    { value: "100%", label: "incidents fixed within 24 h in 2026" },
     { value: "19", label: "improvement innovations, 2025–2026" },
   ],
 };

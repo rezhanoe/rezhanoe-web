@@ -2,36 +2,95 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Brand: navy, amber and orange from the LinkedIn banner and CV.
+   Layout language (ruled column, stripe dividers, panels) adapted from chanhdai.com (MIT). */
 :root {
-  --background: #fbfaf7;
-  --foreground: #1c1f24;
-  --muted: #5d6470;
-  --line: #e4e2dc;
-  --accent: #c2531b;
+  --background: #fbfaf6;
+  --foreground: #0e1b33;
+  --muted-foreground: #556072;
+  --line: #e3e0d6;
   --card: #ffffff;
+  --accent: #fdb913; /* amber */
+  --accent-strong: #b97f00; /* amber readable on light */
+  --accent-2: #f07028; /* orange */
+  --tint: #fff6dc;
+  --stripe: color-mix(in oklab, var(--accent) 45%, transparent);
 }
 
 .dark {
-  --background: #0e1116;
-  --foreground: #e7e9ec;
-  --muted: #9aa3ae;
-  --line: #262b33;
-  --accent: #f08a4b;
-  --card: #151a21;
+  --background: #0b1527;
+  --foreground: #edf0f5;
+  --muted-foreground: #95a2b6;
+  --line: #1f2c45;
+  --card: #0f1c33;
+  --accent: #fdb913;
+  --accent-strong: #fdb913;
+  --accent-2: #f07028;
+  --tint: #16233d;
+  --stripe: color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-line: var(--line);
-  --color-accent: var(--accent);
   --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-2: var(--accent-2);
+  --color-tint: var(--tint);
+  --color-navy: #0e1b33;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+/* A hairline that runs the full screen width, like a drafting sheet. */
+@utility screen-line-top {
+  position: relative;
+  &::before {
+    content: "";
+    @apply absolute top-0 left-[-100vw] -z-1 h-px w-[200vw] bg-line;
+  }
+}
+@utility screen-line-bottom {
+  position: relative;
+  &::after {
+    content: "";
+    @apply absolute bottom-0 left-[-100vw] -z-1 h-px w-[200vw] bg-line;
+  }
+}
+@utility stripe-divider {
+  @apply relative h-8 border-x border-line;
+  &::before {
+    content: "";
+    @apply absolute inset-y-0 left-[-100vw] -z-1 w-[200vw];
+    background: repeating-linear-gradient(315deg, var(--stripe) 0 1px, transparent 0 50%) 0 0 / 10px 10px;
+  }
+}
+@utility link {
+  @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-accent-2;
+}
+
 body {
+  overflow-x: clip; /* full-width hairlines must not scroll sideways */
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: #0e1b33;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
 }
