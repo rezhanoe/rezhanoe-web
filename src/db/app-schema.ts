@@ -23,3 +23,16 @@ export const like = pgTable(
   },
   (t) => [primaryKey({ columns: [t.page, t.userId] })],
 );
+
+// Owner-only homelab notes. Bodies are checked for secrets before insert: notes say where a secret lives, never the secret.
+export const labNote = pgTable(
+  "lab_note",
+  {
+    id: serial("id").primaryKey(),
+    kind: text("kind").notNull(), // "runbook" | "changelog"
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [index("lab_note_kind_idx").on(t.kind, t.createdAt)],
+);

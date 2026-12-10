@@ -16,6 +16,12 @@ for (const path of pages) {
   });
 }
 
+test("lab is closed to guests", async () => {
+  const html = await (await fetch(base + "/lab")).text();
+  assert.match(html, /This area is private/);
+  assert.doesNotMatch(html, /Containers|Add a note/);
+});
+
 test("health", async () => {
   const res = await fetch(base + "/api/health");
   assert.deepEqual(await res.json(), { ok: true });

@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { readFile, stat } from "node:fs/promises";
+import { desc } from "drizzle-orm";
+import { db } from "@/db";
+import { labNote } from "@/db/app-schema";
+import { getSession, isOwner } from "@/lib/auth";
+import { Divider, PageTitle, Panel } from "@/components/panel";
+import { deleteNote } from "./actions";
+import { NoteForm } from "./note-form";
+
+export const metadata: Metadata = { title: "Lab", robots: { index: false, follow: false } };
+
+// Written every few minutes by a cron on the Docker host: name<TAB>image<TAB>state<TAB>status per line.
+const INVENTORY = process.env.LAB_INVENTORY ?? "/app/lab/inventory.tsv";
+
+export default function Lab() {
+  return (
+    <>
+      <PageTitle title="Lab" lead="Private notes on the homelab: what runs, how to fix it, what changed." />
+      <Divider />
+      <Suspense fallback={<Panel><p className="p-4 text-sm text-muted-foreground">Checking access…</p></Panel>}>
+        <LabBody />
+      </Suspense>
+      <div className="h-6 border-x border-line" aria-hidden />
+    </>
+  );
+}
+
+async function LabBody() {
+  const session = await getSession();
+  if (!isOwner(session?.user)) {
+    return <Panel><p className="p-4 text-muted-foreground">This area is private.</p></Panel>;
+  }
+  const [notes, inventory] = await Promise.all([db.select().from(labNote).orderBy(desc(labNote.createdAt)), readInventory()]);
+  const runbooks = notes.filter((n) => n.kind === "runbook");
+  const changelog = notes.filter((n) => n.kind === "changelog");
+  return (
+    <>
+      <Panel title="Containers" action={inventory && <span className="font-mono text-xs text-muted-foreground">updated {inventory.updated.toISOString().slice(0, 16).replace("T", " ")} UTC</span>}>
+        {inventory ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-left font-mono text-xs text-muted-foreground uppercase">
+                <tr className="border-b border-line"><th className="p-3">Name</th><th className="p-3">Image</th><th className="p-3">Status</th></tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {inventory.rows.map((r) => (
+                  <tr key={r.name}>
+                    <td className="p-3 font-medium">{r.name}</td>
+                    <td className="p-3 font-mono text-xs text-muted-foreground">{r.image}</td>
+                    <td className="p-3"><span className={`mr-2 inline-block size-2 rounded-full ${r.state === "running" ? "bg-emerald-500" : "bg-accent-2"}`} aria-hidden />{r.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="p-4 text-sm text-muted-foreground">No inventory yet. The host cron writes {INVENTORY}.</p>
+        )}
+      </Panel>
+      <Divider />
+      <Panel title="Add a note"><NoteForm /></Panel>
+      <Divider />
+      <Notes title="Runbooks" notes={runbooks} />
+      <Divider />
+      <Notes title="Changelog" notes={changelog} />
+    </>
+  );
+}
+
+function Notes({ title, notes }: { title: string; notes: (typeof labNote.$inferSelect)[] }) {
+  return (
+    <Panel title={title}>
+      {notes.length === 0 && <p className="p-4 text-sm text-muted-foreground">Nothing yet.</p>}
+      <ul className="divide-y divide-line">
+        {notes.map((n) => (
+          <li key={n.id}>
+            <details className="group p-4">
+              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                <span className="font-medium">{n.title}</span>
+                <time className="shrink-0 font-mono text-xs text-muted-foreground">{n.createdAt.toISOString().slice(0, 10)}</time>
+              </summary>
+              <pre className="mt-3 overflow-x-auto font-mono text-sm leading-relaxed whitespace-pre-wrap">{n.body}</pre>
+              <form action={deleteNote} className="mt-3">
+                <input type="hidden" name="id" value={n.id} />
+                <button className="text-xs text-muted-foreground hover:text-accent-2">Delete</button>
+              </form>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  );
+}
+
+async function readInventory() {
+  try {
+    const [text, info] = await Promise.all([readFile(/* turbopackIgnore: true */ INVENTORY, "utf8"), stat(/* turbopackIgnore: true */ INVENTORY)]);
+    const rows = text.trim().split("\n").filter(Boolean).map((line) => {
+      const [name, image, state, status] = line.split("\t");
+      return { name, image, state, status };
+    });
+    return { rows, updated: info.mtime };
+  } catch {
+    return null; // no file yet
+  }
+}

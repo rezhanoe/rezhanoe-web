@@ -38,6 +38,7 @@ async function Account() {
     <>
       <p>Signed in as <b>{session.user.name}</b>{owner && " (owner)"}.</p>
       <div className="flex flex-wrap gap-2">
+        {owner && <a href="/lab" className="rounded-md bg-navy px-3 py-1.5 text-sm font-medium text-accent">Open the lab</a>}
         {owner && <AddPasskeyButton />}
         <SignOutButton />
       </div>
