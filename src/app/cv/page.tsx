@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Download } from "lucide-react";
+import { Linkedin } from "@/components/brand-icons";
+import { profile } from "@/content/profile";
 import { education, recognition, skills } from "@/content/cv";
 import { Divider, PageTitle, Panel, Tag } from "@/components/panel";
 import { Experience } from "@/components/experience";
@@ -11,17 +12,17 @@ export default function CV() {
     <>
       <PageTitle title="Curriculum vitae" lead="Eleven years of GxP manufacturing IT at Kalbe Group, from business analyst to system owner." />
       <Panel>
-        <a href="/cv.pdf" download className="group flex items-center gap-3 p-4 transition hover:bg-tint">
-          <span className="grid size-10 place-items-center rounded-lg bg-accent text-navy transition group-hover:-translate-y-0.5"><Download className="size-5" /></span>
+        <a href={profile.links.linkedin} className="group flex items-center gap-3 p-4 transition hover:bg-tint">
+          <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Linkedin className="size-5" /></span>
           <span>
-            <span className="block font-medium">Download the PDF</span>
-            <span className="block font-mono text-xs text-muted-foreground">Rezha_Nugraha_CV.pdf · 2 pages</span>
+            <span className="block font-medium">Need a PDF for your hiring system?</span>
+            <span className="block text-sm text-muted-foreground">Message me on LinkedIn and I will send one tailored to the role.</span>
           </span>
         </a>
       </Panel>
       <Divider />
       <Panel title="Experience">
-        <Experience openFirst={false} />
+        <Experience openAll />
       </Panel>
       <Divider />
       <Panel title="Skills">

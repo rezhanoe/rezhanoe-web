@@ -1,4 +1,4 @@
-// Source: master CV (cv.html, 2026-11-30). Keep in sync with /public/cv.pdf.
+// Source: master CV (cv.html, 2026-11-30). The CV is shown as a page only; PDFs go out on request.
 export const experience = [
   {
     title: "IT System Development Officer",

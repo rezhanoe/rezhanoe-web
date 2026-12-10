@@ -36,10 +36,8 @@ test("auth API answers with no session", async () => {
   assert.equal(await res.json(), null);
 });
 
-test("CV PDF is served", async () => {
-  const res = await fetch(base + "/cv.pdf");
-  assert.equal(res.status, 200);
-  assert.equal(res.headers.get("content-type"), "application/pdf");
+test("CV is a page, not a public PDF", async () => {
+  assert.equal((await fetch(base + "/cv.pdf")).status, 404);
 });
 
 test("unknown page is 404", async () => {

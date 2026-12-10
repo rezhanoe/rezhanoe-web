@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, Download, Mail, MapPin, Plane } from "lucide-react";
+import { ArrowRight, Briefcase, FileText, Mail, MapPin, Plane } from "lucide-react";
 import { Github, Linkedin } from "@/components/brand-icons";
 import { profile } from "@/content/profile";
 import { education, recognition, skills } from "@/content/cv";
@@ -18,7 +18,7 @@ const overview = [
 const socials = [
   { icon: Linkedin, label: "LinkedIn", handle: "in/rezhanoe", href: profile.links.linkedin },
   { icon: Github, label: "GitHub", handle: "@rezhanoe", href: profile.links.github },
-  { icon: Download, label: "CV (PDF)", handle: "2 pages", href: "/cv.pdf" },
+  { icon: FileText, label: "CV", handle: "rezhanoe.com/cv", href: "/cv" },
 ];
 
 export default function Home() {

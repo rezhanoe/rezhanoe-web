@@ -31,7 +31,6 @@ npm test                                 # smoke test: every page 200, no privat
 | Name, headline, photo, links, summary, stats | `src/content/profile.ts` (photo goes in `public/`) |
 | Experience, skills, education | `src/content/cv.ts` |
 | Projects | `src/content/projects.ts` |
-| CV download | `public/cv.pdf` |
 | Now / Uses | `src/app/now/page.tsx`, `src/app/uses/page.tsx` |
 
 ## Docs

@@ -2,7 +2,7 @@ import { Briefcase, ChevronsUpDown } from "lucide-react";
 import { experience } from "@/content/cv";
 
 // Company with a timeline of positions; each position opens to its achievements.
-export function Experience({ openFirst = true }: { openFirst?: boolean }) {
+export function Experience({ openFirst = true, openAll = false }: { openFirst?: boolean; openAll?: boolean }) {
   return (
     <div className="space-y-4 px-4 py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -21,7 +21,7 @@ export function Experience({ openFirst = true }: { openFirst?: boolean }) {
       <ol className="relative space-y-2 before:absolute before:top-2 before:bottom-2 before:left-3 before:w-px before:bg-line">
         {experience.map((job, i) => (
           <li key={job.period}>
-            <details open={openFirst && i === 0} className="group">
+            <details open={openAll || (openFirst && i === 0)} className="group">
               <summary className="relative flex cursor-pointer list-none gap-3 rounded-md py-2 pr-1 transition-colors hover:bg-tint [&::-webkit-details-marker]:hidden">
                 <span className="relative z-1 grid size-6 shrink-0 place-items-center rounded-md border border-line bg-card text-muted-foreground group-open:border-accent group-open:text-accent-strong">
                   <Briefcase className="size-3.5" />
