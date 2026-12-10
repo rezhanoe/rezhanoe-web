@@ -43,7 +43,7 @@ async function DiscussionBody({ page }: { page: string }) {
             {liked.length > 0 ? "♥" : "♡"} {likes}
           </button>
         </form>
-        <h2 className="font-semibold">{comments.length} {comments.length === 1 ? "comment" : "comments"}</h2>
+        <h2 className="font-semibold">{`${comments.length} ${comments.length === 1 ? "comment" : "comments"}`}</h2>
       </div>
 
       <ul className="space-y-4">
