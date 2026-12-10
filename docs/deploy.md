@@ -1,0 +1,38 @@
+# Deploy
+
+```
+git push main ─► GitHub Actions: lint, typecheck, docker build, smoke test on the image
+              └► push ghcr.io/rezhanoe/rezhanoe-web:latest and :sha-<7>
+homelab Docker host ─► cron pulls :latest every 5 min, recreates the container if it changed
+Cloudflare Tunnel ─► Nginx Proxy Manager ─► container port 3200
+```
+
+No inbound access to the homelab is needed, and no self-hosted runner (those are unsafe on public repos).
+
+## One-time setup on the Docker host
+
+```sh
+mkdir -p /opt/stacks/rezhanoe-web && cd /opt/stacks/rezhanoe-web
+curl -fsSLO https://raw.githubusercontent.com/rezhanoe/rezhanoe-web/main/deploy/compose.yaml
+echo "BIND_IP=<dev-zone address of this host>" > .env
+docker compose up -d
+# auto-update
+( crontab -l 2>/dev/null; echo '*/5 * * * * cd /opt/stacks/rezhanoe-web && docker compose pull -q && docker compose up -d >/dev/null 2>&1' ) | crontab -
+```
+
+The GHCR package must be **public** (GitHub → Packages → rezhanoe-web → Package settings → Change visibility), or the host needs `docker login ghcr.io`.
+
+## Proxy
+
+In Nginx Proxy Manager add a Proxy Host: domain `new.rezhanoe.com` (later `rezhanoe.com`), scheme `http`, forward to the Docker host's dev-zone address, port `3200`, Websockets on. The tunnel already sends `*.rezhanoe.com` to NPM.
+
+## Rollback
+
+Pin an older image in `compose.yaml` (`image: ghcr.io/rezhanoe/rezhanoe-web:sha-abc1234`) and `docker compose up -d`. Remove the pin to resume auto-updates.
+
+## Check
+
+```sh
+curl -fs http://<BIND_IP>:3200/api/health   # {"ok":true}
+docker logs --tail 50 rezhanoe-web
+```

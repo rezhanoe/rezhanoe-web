@@ -1,0 +1,39 @@
+// Smoke test against a running server: BASE_URL=http://localhost:3000 node --test tests/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL ?? "http://localhost:3000";
+const pages = ["/", "/portfolio", "/cv", "/now", "/uses", "/contact"];
+// Private addresses must never appear on public pages.
+const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
+
+for (const path of pages) {
+  test(`GET ${path}`, async () => {
+    const res = await fetch(base + path);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.doesNotMatch(html, privateIp, `private IP leaked on ${path}`);
+  });
+}
+
+test("health", async () => {
+  const res = await fetch(base + "/api/health");
+  assert.deepEqual(await res.json(), { ok: true });
+});
+
+test("CV PDF is served", async () => {
+  const res = await fetch(base + "/cv.pdf");
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "application/pdf");
+});
+
+test("unknown page is 404", async () => {
+  assert.equal((await fetch(base + "/nope")).status, 404);
+});
+
+test("the IP check itself catches leaks", () => {
+  assert.match("host 10.0.0.5", privateIp);
+  assert.match("lan 192.168.1.10", privateIp);
+  assert.match("tailscale 100.64.1.2", privateIp);
+  assert.doesNotMatch("version 16.5.1 and 2010.1.1", privateIp);
+});

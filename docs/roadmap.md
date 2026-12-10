@@ -1,0 +1,15 @@
+# Roadmap
+
+Each stage ships with code, docs and tests before the next one starts.
+
+| # | Stage | Status |
+| - | ----- | ------ |
+| 1 | Foundation: repo, CI/CD, Dockerfile, deploy to `new.rezhanoe.com` | done |
+| 2 | Public pages: home, portfolio, CV (+PDF), now, uses, contact | done |
+| 3 | Auth (Better Auth: owner passkey + GitHub, guests Google/GitHub), comments, likes, WhatsApp notify on new comment; Postgres + Drizzle | next |
+| 4 | Private homelab space (owner + Cloudflare Access): read-only inventory from Docker/Proxmox, runbooks, changelog. Secrets are never stored, only where they live | |
+| 5 | Blog (MDX + admin editor) with a LinkedIn share button | |
+| 6 | "Ask about Rezha" chatbot over the homelab LiteLLM | |
+| 7 | Go-live on `rezhanoe.com` | |
+
+Deferred until a stage needs them: shadcn/ui (stage 3 forms), Postgres (stage 3), Umami analytics (stage 7), contact form (stage 3, behind guest login to avoid spam).

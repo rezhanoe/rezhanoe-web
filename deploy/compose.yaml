@@ -1,0 +1,16 @@
+# Homelab: the Docker host, /opt/stacks/rezhanoe-web/compose.yaml
+# BIND_IP (in .env next to this file) is the host's dev-zone address; NPM proxies to it. See docs/deploy.md.
+services:
+  web:
+    image: ghcr.io/rezhanoe/rezhanoe-web:latest
+    container_name: rezhanoe-web
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:3200:3000"
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    security_opt:
+      - no-new-privileges:true
