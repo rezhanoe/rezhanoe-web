@@ -1,6 +1,6 @@
 # Lab (stage 4)
 
-`/lab` is the owner's private homelab notebook: container inventory, runbooks and a changelog.
+`/lab` is the owner's private operations notebook: container inventory, runbooks and a changelog.
 
 ## Access
 

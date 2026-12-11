@@ -3,11 +3,11 @@
 ```
 git push main ─► GitHub Actions: lint, typecheck, docker build, smoke test on the image
               └► push ghcr.io/rezhanoe/rezhanoe-web:latest and :sha-<7>
-homelab Docker host ─► cron pulls :latest every 5 min, recreates the container if it changed
+Docker host ─► cron pulls :latest every 5 min, recreates the container if it changed
 Cloudflare Tunnel ─► Nginx Proxy Manager ─► container port 3200
 ```
 
-No inbound access to the homelab is needed, and no self-hosted runner (those are unsafe on public repos).
+No inbound access to the server is needed, and no self-hosted runner (those are unsafe on public repos).
 
 ## One-time setup on the Docker host
 

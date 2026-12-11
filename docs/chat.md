@@ -3,7 +3,7 @@
 A floating chat widget on every public page (`src/components/chat-widget.tsx`; `/ask` redirects to `/#chat`, which opens it). It is a chat grounded in this site's own content: profile, CV, projects and published posts are sent to the model as JSON in the system prompt (`src/lib/chat-rules.ts`). The content is small, so there is no vector store; edit the content files and the assistant knows it on the next deploy.
 
 - `POST /api/chat` validates the history (12 messages, 1000 chars each), rate-limits 20 questions per IP per 10 minutes, and streams the answer as plain text.
-- The model runs on the homelab LiteLLM (`http://<docker-host-lan-ip>:4000`, OpenAI-compatible). Nothing is stored.
+- The model runs on the self-hosted LiteLLM gateway (OpenAI-compatible, on the private network). Nothing is stored.
 
 ## Turn it on
 
