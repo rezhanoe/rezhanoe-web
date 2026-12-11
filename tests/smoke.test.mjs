@@ -38,6 +38,15 @@ test("stats proxy exposes only the tracker", async () => {
   assert.equal((await fetch(base + "/stats/api/auth/login", { method: "POST" })).status, 404);
 });
 
+test("www redirects to the apex", async () => {
+  // fetch cannot set Host, so use node:http.
+  const { request } = await import("node:http");
+  const r = await new Promise((ok, fail) => request(base + "/blog?x=1", { headers: { host: "www.rezhanoe.com" } }, ok).on("error", fail).end());
+  r.resume();
+  assert.equal(r.statusCode, 308);
+  assert.equal(r.headers.location, "https://rezhanoe.com/blog?x=1");
+});
+
 test("health", async () => {
   const res = await fetch(base + "/api/health");
   assert.deepEqual(await res.json(), { ok: true });

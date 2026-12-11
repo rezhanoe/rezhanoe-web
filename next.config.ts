@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: { formats: ["image/avif", "image/webp"] },
+  // The apex is canonical: OAuth callbacks and cookies live there only.
+  redirects: async () => [{ source: "/:path*", has: [{ type: "host", value: "www.rezhanoe.com" }], destination: "https://rezhanoe.com/:path*", permanent: true }],
   turbopack: {
     rules: {
       "*.css": {

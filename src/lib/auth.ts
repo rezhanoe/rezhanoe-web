@@ -22,6 +22,8 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
     },
   },
+  // Behind Cloudflare and NPM the socket address is the proxy; the real client is in these headers.
+  advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] } },
   plugins: [
     passkey({ rpID: new URL(siteUrl).hostname, rpName: "rezhanoe.com", origin: siteUrl }),
     nextCookies(), // must stay last
