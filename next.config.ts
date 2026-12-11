@@ -2,14 +2,14 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 // No nonces, so pages stay static: inline scripts are Next's own bootstrap and the theme script.
-// Analytics is first-party (/stats), so 'self' covers it; avatars come from the OAuth providers.
+// Analytics is first-party (/stats); the edge also injects its own beacon (cloudflareinsights); avatars come from the OAuth providers.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://avatars.githubusercontent.com https://*.googleusercontent.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://github.com https://accounts.google.com",
