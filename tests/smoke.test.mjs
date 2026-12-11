@@ -29,11 +29,10 @@ test("blog post renders with a LinkedIn share link", async () => {
   assert.match(html, /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Frezhanoe\.com%2Fblog%2Fbuilding-rezhanoe-com/);
 });
 
-// Cache Components streams, so an unknown slug answers 200 with the not-found page and noindex.
-test("unknown blog post shows not found", async () => {
-  const html = await (await fetch(base + "/blog/nope")).text();
-  assert.match(html, /could not be found/);
-  assert.match(html, /noindex/);
+test("unknown blog post is the site's 404", async () => {
+  const r = await fetch(base + "/blog/nope");
+  assert.equal(r.status, 404);
+  assert.match(await r.text(), /Page not found/);
 });
 
 test("stats proxy exposes only the tracker", async () => {
@@ -70,6 +69,20 @@ test("search engines get a sitemap, closed private paths and structured data", a
   const home = await (await fetch(base + "/")).text();
   assert.match(home, /"@type":"Person"/);
   assert.match(home, /rel="canonical" href="https:\/\/rezhanoe\.com"/);
+});
+
+test("security headers are set", async () => {
+  const h = (await fetch(base + "/")).headers;
+  assert.match(h.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+  assert.equal(h.get("x-content-type-options"), "nosniff");
+  assert.match(h.get("strict-transport-security") ?? "", /max-age=\d+/);
+  assert.equal(h.get("x-powered-by"), null);
+});
+
+test("unknown pages get the site's 404", async () => {
+  const r = await fetch(base + "/no-such-page");
+  assert.equal(r.status, 404);
+  assert.match(await r.text(), /Page not found/);
 });
 
 test("health", async () => {

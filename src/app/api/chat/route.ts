@@ -19,6 +19,7 @@ const text = (body: string, status: number) => new Response(body, { status, head
 export async function POST(req: Request) {
   if (!LLM_URL || !LLM_API_KEY || !LLM_MODEL) return text("The assistant is offline right now.", 503);
   const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
+  if (Number(req.headers.get("content-length") ?? 0) > 32_000) return text("That message is too long.", 413);
   if (limited(ip)) return text(`That's a lot of questions. Try again in ${CHAT_LIMITS.minutes} minutes.`, 429);
   const messages = cleanMessages(await req.json().then((b) => b?.messages, () => null));
   if (!messages) return text("That message couldn't be read.", 400);
