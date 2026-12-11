@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Briefcase, FileText, Mail, MapPin, Plane } from "lucide-react";
-import { Github, Linkedin } from "@/components/brand-icons";
+import { Github, Instagram, Linkedin } from "@/components/brand-icons";
+import { Scribble } from "@/components/scribble";
 import { profile } from "@/content/profile";
 import { education, recognition, skills } from "@/content/cv";
 import { Divider, ext, Panel, Tag } from "@/components/panel";
@@ -21,7 +22,8 @@ const overview = [
 const socials = [
   { icon: Linkedin, label: "LinkedIn", handle: "in/rezhanoe", href: profile.links.linkedin },
   { icon: Github, label: "GitHub", handle: "@rezhanoe", href: profile.links.github },
-  { icon: FileText, label: "CV", handle: "rezhanoe.com/cv", href: "/cv" },
+  { icon: Instagram, label: "Instagram", handle: "@rezhanoe", href: profile.links.instagram },
+  { icon: FileText, label: "CV", handle: "Read online", href: "/cv" },
 ];
 
 export default function Home() {
@@ -32,6 +34,8 @@ export default function Home() {
       <Divider />
 
       <Panel>
+        <div className="relative">
+        <Scribble arrow="down" className="absolute right-6 bottom-0 max-md:hidden">follow me</Scribble>
         <ul className="space-y-2.5 p-4 text-sm">
           {overview.map(({ icon: Icon, text, href }) => (
             <li key={text} className="flex items-center gap-3">
@@ -40,13 +44,14 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <div className="grid border-t border-line sm:grid-cols-3">
+        </div>
+        <div className="grid grid-cols-2 gap-px border-t border-line bg-line md:grid-cols-4">
           {socials.map(({ icon: Icon, label, handle, href }) => (
-            <a key={label} href={href} {...ext(href)} data-spotlight className="group flex items-center gap-3 border-line p-4 transition hover:bg-tint max-sm:border-b sm:not-last:border-r">
+            <a key={label} href={href} {...ext(href)} data-spotlight className="group flex min-w-0 items-center gap-3 bg-background p-4 transition hover:bg-tint">
               <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Icon className="size-5" /></span>
-              <span>
+              <span className="min-w-0">
                 <span className="block font-medium">{label}</span>
-                <span className="block font-mono text-xs text-muted-foreground">{handle}</span>
+                <span className="block truncate font-mono text-xs text-muted-foreground">{handle}</span>
               </span>
             </a>
           ))}

@@ -43,6 +43,7 @@
   --color-navy: #0e1b33;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-caveat);
 }
 
 /* A hairline that runs the full screen width, like a drafting sheet. */

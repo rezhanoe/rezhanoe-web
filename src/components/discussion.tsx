@@ -8,6 +8,7 @@ import { getSession, isOwner } from "@/lib/auth";
 import { deleteComment, toggleLike } from "@/app/actions";
 import { CommentForm } from "./comment-form";
 import { SignInButtons } from "./sign-in";
+import { Scribble } from "./scribble";
 
 // Likes and comments for one page. Dynamic, so it streams in after the static page.
 export function Discussion({ page }: { page: string }) {
@@ -55,6 +56,7 @@ async function DiscussionBody({ page }: { page: string }) {
             {liked.length > 0 ? "♥" : "♡"} {likes}
           </button>
         </form>
+        <Scribble arrow="left">{liked.length > 0 ? "made my day!" : "keeps me going"}</Scribble>
         <h2 className="text-xl font-semibold tracking-tight">{`${comments.length} ${comments.length === 1 ? "comment" : "comments"}`}</h2>
       </div>
 

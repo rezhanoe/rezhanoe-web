@@ -24,3 +24,14 @@ export function Whatsapp({ className }: P) {
     </svg>
   );
 }
+
+// Instagram's glyph, drawn as its rounded square, lens and flash.
+export function Instagram({ className }: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+      <circle cx="12" cy="12" r="4.25" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

@@ -53,7 +53,9 @@ export function ProfileHeader() {
           <div className="flex items-center gap-2 px-4 pb-2">
             <h1 className="text-3xl font-bold tracking-tight">{profile.name}</h1>
             <BadgeCheck className="size-5 shrink-0 fill-accent text-navy" aria-label="Verified" />
+            <p className="ml-auto -rotate-2 font-hand text-2xl leading-none text-sky-700 max-sm:hidden dark:text-sky-300">{profile.motto}</p>
           </div>
+          <p className="-mt-1 px-4 pb-2 font-hand text-xl leading-none text-sky-700 sm:hidden dark:text-sky-300">{profile.motto}</p>
           <p className="border-t border-line px-4 py-2 text-sm text-muted-foreground">{profile.role} · {profile.headline}</p>
         </div>
       </div>

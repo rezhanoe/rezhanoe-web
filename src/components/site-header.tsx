@@ -85,6 +85,7 @@ export function SiteFooter() {
     ["WhatsApp", profile.links.whatsapp],
     ["Email", `mailto:${profile.email}`],
     ["GitHub", profile.links.github],
+    ["Instagram", profile.links.instagram],
   ];
   return (
     <footer className="overflow-x-clip px-2 pb-8">

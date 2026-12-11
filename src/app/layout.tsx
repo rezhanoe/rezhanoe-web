@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { Spotlight } from "@/components/motion";
@@ -9,6 +9,8 @@ import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Margin notes only; not preloaded so it never competes with the page text.
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -32,7 +34,7 @@ const jsonLd = {
       image: `${profile.siteUrl}${profile.photo.light}`,
       email: `mailto:${profile.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Bekasi", addressCountry: "ID" },
-      sameAs: [profile.links.linkedin, profile.links.github],
+      sameAs: [profile.links.linkedin, profile.links.github, profile.links.instagram],
       knowsAbout: ["Systems integration", "GxP computer system validation", "Oracle ERP", "Pharmaceutical manufacturing IT", "Agentic engineering", "LLM orchestration"],
     },
     { "@type": "WebSite", "@id": `${profile.siteUrl}/#website`, url: profile.siteUrl, name: profile.name, publisher: { "@id": `${profile.siteUrl}/#person` } },
@@ -51,7 +53,7 @@ const themeScript = `try{var t=localStorage.theme;if(t==="dark"||(!t&&matchMedia
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

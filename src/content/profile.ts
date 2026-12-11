@@ -4,6 +4,7 @@ export const profile = {
   role: "Software & Integration Engineer",
   headline: "Pharma manufacturing systems · Integration · Applied AI",
   tagline: ["Systems you can validate.", "Integrations you can trust."], // same as the LinkedIn banner
+  motto: "Coding, Brewing, Living", // personal line, handwritten under the name
   location: "Bekasi (Greater Jakarta), Indonesia",
   employer: "Kalbe Group",
   openTo: "Open to Solution, Integration and AI engineering roles, including relocation",
@@ -16,6 +17,7 @@ export const profile = {
   links: {
     linkedin: "https://www.linkedin.com/in/rezhanoe",
     github: "https://github.com/rezhanoe",
+    instagram: "https://www.instagram.com/rezhanoe",
     whatsapp: "https://wa.me/628984455443",
   },
   summary:
