@@ -20,7 +20,6 @@ State at launch (2026-12-11). Tick the open items as they are done.
 - [ ] Sign in as the owner (passkey) and open `/lab`
 - [ ] Sign in as a guest with GitHub and with Google; like and comment on a post, then delete the comment
 - [ ] Rotate the GitHub and Google OAuth client secrets (they were handled during setup), then update the server's `.env`
-- [ ] Add `https://rezhanoe.com` to the LinkedIn profile (Contact info and Featured)
 
 ## Optional
 
