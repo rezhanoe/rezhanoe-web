@@ -23,5 +23,5 @@ State at launch (2026-12-11). Tick the open items as they are done.
 
 ## Optional
 
-- [ ] Turn off Cloudflare Web Analytics; Umami already covers analytics. Then remove `static.cloudflareinsights.com` and `cloudflareinsights.com` from the CSP in `next.config.ts`
+- [x] Cloudflare Web Analytics turned off (Umami covers analytics); its hosts are removed from the CSP
 - [ ] `npm audit` reports a moderate esbuild advisory from `drizzle-kit` (dev-only, not in the image). It clears when `drizzle-kit` drops `@esbuild-kit`; no non-breaking fix exists yet
