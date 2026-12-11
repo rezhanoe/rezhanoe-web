@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   const upstream = await fetch(`${LLM_URL}/v1/chat/completions`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${LLM_API_KEY}` },
-    body: JSON.stringify({ model: LLM_MODEL, stream: true, temperature: 0.2, max_tokens: 600, messages: [{ role: "system", content: systemPrompt }, ...messages] }),
+    body: JSON.stringify({ model: LLM_MODEL, stream: true, temperature: 0.2, max_tokens: 1500, messages: [{ role: "system", content: systemPrompt }, ...messages] }),
     signal: AbortSignal.timeout(60_000),
   }).catch((e) => (console.error("chat upstream", e), null));
   if (!upstream?.ok || !upstream.body) {

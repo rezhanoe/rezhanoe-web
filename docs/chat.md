@@ -11,7 +11,7 @@ In the LiteLLM admin UI, create a virtual key for this site, limited to one mode
 
 ```sh
 LLM_URL=http://<docker-host-lan-ip>:4000
-LLM_MODEL=<model name as LiteLLM lists it>
+LLM_MODEL=minimaxai/minimax-m3.1-flash   # answers in seconds; some models on the gateway take minutes
 LLM_API_KEY=<the virtual key>
 ```
 
