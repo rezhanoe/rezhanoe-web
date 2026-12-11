@@ -182,7 +182,7 @@ function Bubble({ role, children }: { role: Message["role"]; children: ReactNode
 
 function Typing() {
   return (
-    <span className="flex gap-1 py-1.5" aria-label="Typing">
+    <span className="flex gap-1 py-1.5" role="img" aria-label="Typing">
       {[0, 150, 300].map((d) => <span key={d} className="size-1.5 animate-bounce rounded-full bg-muted-foreground motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />)}
     </span>
   );

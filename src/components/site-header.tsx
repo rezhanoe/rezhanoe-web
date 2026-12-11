@@ -21,13 +21,13 @@ const nav = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 bg-background/90 px-2 pt-1 backdrop-blur">
+    <header className="sticky top-0 z-50 overflow-x-clip bg-background/90 px-2 pt-1 backdrop-blur">
       <div className="screen-line-top screen-line-bottom mx-auto flex h-13 max-w-3xl items-center gap-1 border-x border-line pr-2 pl-4">
         <Link href="/" aria-label="Home" className="mr-auto flex items-center gap-2 font-semibold tracking-tight">
           <Image src="/logo.png" alt="" width={28} height={28} priority className="size-7" />
           <span className="max-sm:hidden">{profile.name}</span>
         </Link>
-        <nav className="flex items-center overflow-x-auto text-sm">
+        <nav aria-label="Main" className="flex min-w-0 items-center overflow-x-auto text-sm [scrollbar-width:none]">
           {nav.map(([href, label]) => (
             <Link key={href} href={href} className="rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-tint hover:text-foreground">
               {label}
@@ -87,7 +87,7 @@ export function SiteFooter() {
     ["GitHub", profile.links.github],
   ];
   return (
-    <footer className="px-2 pb-8">
+    <footer className="overflow-x-clip px-2 pb-8">
       <div className="screen-line-top screen-line-bottom mx-auto max-w-3xl border-x border-line">
         <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-6">
           <div className="flex items-center gap-3">

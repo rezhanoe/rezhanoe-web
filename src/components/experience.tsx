@@ -13,7 +13,7 @@ export function Experience({ openFirst = true, openAll = false }: { openFirst?: 
         </h3>
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           Cikarang, Indonesia · 2015 – present
-          <span className="relative flex size-2.5" aria-label="Current employer">
+          <span className="relative flex size-2.5" role="img" aria-label="Current employer">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
             <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
           </span>

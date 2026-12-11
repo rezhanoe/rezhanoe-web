@@ -11,7 +11,7 @@
   --line: #e3e0d6;
   --card: #ffffff;
   --accent: #fdb913; /* amber */
-  --accent-strong: #b97f00; /* amber readable on light */
+  --accent-strong: #8a5a00; /* amber text on light, 4.5:1 or better on card and background */
   --accent-2: #f07028; /* orange */
   --tint: #fff6dc;
   --stripe: color-mix(in oklab, var(--accent) 45%, transparent);
