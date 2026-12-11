@@ -1,8 +1,7 @@
 "use client";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
+import { ArrowUp, Sparkles, X } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Linkedin, Whatsapp } from "./brand-icons";
 
@@ -104,10 +103,10 @@ export function ChatWidget() {
         aria-expanded={open}
         aria-controls="chat-panel"
         aria-label={open ? "Close chat" : "Chat with Rezha's assistant"}
-        className={`fixed right-4 bottom-4 z-50 grid size-14 place-items-center rounded-full bg-navy text-accent shadow-lg ring-1 ring-white/10 transition hover:scale-105 active:scale-95 motion-reduce:transition-none dark:bg-accent dark:text-navy ${open ? "max-sm:hidden" : ""}`}
+        className={`fixed right-4 bottom-4 z-50 grid size-14 place-items-center rounded-full bg-linear-to-br from-accent to-accent-2 text-navy shadow-lg ring-1 ring-white/10 transition hover:scale-105 active:scale-95 motion-reduce:transition-none ${open ? "max-sm:hidden" : ""}`}
       >
-        {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
-        {!open && <span className="absolute top-0.5 right-0.5 size-3 rounded-full border-2 border-background bg-accent-2 dark:bg-white" aria-hidden />}
+        {open ? <X className="size-6" /> : <Sparkles className="size-6" />}
+        {!open && <span className="absolute top-0.5 right-0.5 size-3 rounded-full border-2 border-background bg-navy dark:bg-white" aria-hidden />}
       </button>
 
       <div
@@ -122,7 +121,7 @@ export function ChatWidget() {
       >
         <header className="flex items-center gap-3 border-b border-line bg-navy px-4 py-3 text-white">
           <span className="relative">
-            <Image src="/logo.png" alt="" width={36} height={36} className="size-9 rounded-full" />
+            <AiAvatar className="size-9" />
             <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-navy bg-emerald-400" aria-hidden />
           </span>
           <div className="flex-1 leading-tight">
@@ -170,11 +169,15 @@ export function ChatWidget() {
   );
 }
 
+function AiAvatar({ className }: { className: string }) {
+  return <span className={`grid place-items-center rounded-full bg-linear-to-br from-accent to-accent-2 text-navy ${className}`} aria-hidden><Sparkles className="size-1/2" /></span>;
+}
+
 function Bubble({ role, children }: { role: Message["role"]; children: ReactNode }) {
   if (role === "user") return <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-navy px-3.5 py-2 whitespace-pre-wrap text-white dark:bg-accent dark:text-navy">{children}</div>;
   return (
     <div className="flex items-start gap-2">
-      <Image src="/logo.png" alt="" width={28} height={28} className="mt-0.5 size-7 shrink-0 rounded-full" />
+      <AiAvatar className="mt-0.5 size-7 shrink-0" />
       <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-tint px-3.5 py-2">{children}</div>
     </div>
   );
