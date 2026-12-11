@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 import { Github, Linkedin, Whatsapp } from "@/components/brand-icons";
 import { Divider, ext, PageTitle, Panel } from "@/components/panel";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact", description: "Reach Rezha Nugraha about integration, GxP systems or applied AI roles: LinkedIn, WhatsApp or email.", alternates: { canonical: "/contact" } };
 
 export default function Contact() {
   const items = [

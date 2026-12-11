@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/portfolio", "/cv", "/blog", "/now", "/uses", "/contact", "/login", "/blog/building-rezhanoe-com"];
+const pages = ["/", "/portfolio", "/cv", "/blog", "/now", "/uses", "/contact", "/login", "/blog/building-rezhanoe-com", "/robots.txt", "/sitemap.xml"];
 // Public pages show capabilities, never internals: tooling names, container ids, host:port or topology words.
 const privateInfra = /\bWAHA\b|\bpct (exec|push)\b|\bCT ?1\d\d\b|\b(localhost|\d{1,3}(\.\d{1,3}){3}):\d{2,5}\b|homelab|proxmox|tailscale|claude|anthropic|\/opt\/stacks/i;
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
@@ -58,6 +58,18 @@ test("/ask opens the chat widget on the home page", async () => {
   const r = await fetch(base + "/ask", { redirect: "manual" });
   assert.equal(r.status, 307);
   assert.match(r.headers.get("location"), /\/#chat$/);
+});
+
+test("search engines get a sitemap, closed private paths and structured data", async () => {
+  const robots = await (await fetch(base + "/robots.txt")).text();
+  assert.match(robots, /Disallow: \/lab/);
+  assert.match(robots, /Sitemap: https:\/\/rezhanoe\.com\/sitemap\.xml/);
+  const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+  assert.match(sitemap, /<loc>https:\/\/rezhanoe\.com\/cv<\/loc>/);
+  assert.doesNotMatch(sitemap, /lab|building-rezhanoe-com/); // no private or draft pages
+  const home = await (await fetch(base + "/")).text();
+  assert.match(home, /"@type":"Person"/);
+  assert.match(home, /rel="canonical" href="https:\/\/rezhanoe\.com"/);
 });
 
 test("health", async () => {

@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = find((await params).slug);
   if (!post) return {};
-  return { title: post.title, description: post.summary, robots: post.draft ? { index: false } : undefined, openGraph: { type: "article", title: post.title, description: post.summary, publishedTime: post.date } };
+  return { title: post.title, description: post.summary, alternates: { canonical: `/blog/${post.slug}` }, robots: post.draft ? { index: false } : undefined, openGraph: { type: "article", title: post.title, description: post.summary, publishedTime: post.date } };
 }
 
 export default async function Post({ params }: PageProps<"/blog/[slug]">) {

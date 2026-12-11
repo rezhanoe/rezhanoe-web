@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Discussion } from "@/components/discussion";
 import { Divider, PageTitle, Panel } from "@/components/panel";
 
-export const metadata: Metadata = { title: "Now" };
+export const metadata: Metadata = { title: "Now", description: "What Rezha Nugraha is building and focused on right now.", alternates: { canonical: "/now" } };
 
 const updated = "December 2026";
 const now = [

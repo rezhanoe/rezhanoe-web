@@ -3,7 +3,7 @@ import Link from "next/link";
 import { published } from "@/content/posts";
 import { Divider, PageTitle, Panel, Tag } from "@/components/panel";
 
-export const metadata: Metadata = { title: "Blog", description: "Notes on pharma manufacturing systems, integration and applied AI." };
+export const metadata: Metadata = { title: "Blog", description: "Notes on pharma manufacturing systems, integration and applied AI.", alternates: { canonical: "/blog" } };
 
 export default function Blog() {
   return (

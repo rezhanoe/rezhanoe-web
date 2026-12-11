@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Divider, PageTitle, Panel } from "@/components/panel";
 
-export const metadata: Metadata = { title: "Uses" };
+export const metadata: Metadata = { title: "Uses", description: "The engineering stack, AI tooling and guardrails Rezha Nugraha uses to build and run production software.", alternates: { canonical: "/uses" } };
 
 // Public page: capabilities and stack only. No hardware, hostnames, addresses, ports or topology (tests/smoke.test.mjs checks).
 const uses: Record<string, string[]> = {

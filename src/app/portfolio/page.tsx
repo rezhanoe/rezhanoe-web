@@ -3,7 +3,7 @@ import { Discussion } from "@/components/discussion";
 import { Divider, PageTitle, Panel } from "@/components/panel";
 import { Projects } from "@/components/projects";
 
-export const metadata: Metadata = { title: "Portfolio" };
+export const metadata: Metadata = { title: "Portfolio", description: "Validated GxP systems, ERP and supply-chain integrations, and applied AI work, described by outcome.", alternates: { canonical: "/portfolio" } };
 
 export default function Portfolio() {
   return (

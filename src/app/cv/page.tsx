@@ -5,7 +5,7 @@ import { education, recognition, skills } from "@/content/cv";
 import { Divider, ext, PageTitle, Panel, Tag } from "@/components/panel";
 import { Experience } from "@/components/experience";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata: Metadata = { title: "CV", description: "Experience, skills and education of Rezha Nugraha, Software & Integration Engineer in pharmaceutical manufacturing.", alternates: { canonical: "/cv" } };
 
 export default function CV() {
   return (
