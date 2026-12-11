@@ -10,6 +10,8 @@ ENV NEXT_TELEMETRY_DISABLED=1 GIT_SHA=$GIT_SHA BUILD_DATE=$BUILD_DATE
 RUN npm run build
 
 FROM node:24-alpine
+# Links the GHCR package to this repo, so Actions in the repo can push to it.
+LABEL org.opencontainers.image.source="https://github.com/rezhanoe/rezhanoe-web"
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/.next/standalone ./
