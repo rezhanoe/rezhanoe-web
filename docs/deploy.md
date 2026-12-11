@@ -32,6 +32,19 @@ In Nginx Proxy Manager add a Proxy Host: domain `rezhanoe.com` (and `www.rezhano
 
 The only state is the `db-data` volume (users, comments, likes). `docker exec rezhanoe-web-db pg_dump -U web web > backup.sql`
 
+## Backups
+
+Comments, likes and accounts live in the Postgres volume. A nightly job on the server (02:50) writes `backups/web-YYYYMMDD.sql.gz` next to `compose.yaml` with `pg_dump`, keeps 30 days of them, and the server's own nightly backup then keeps their history (daily, weekly, monthly). The files are root-only (`600`).
+
+Restore (into a scratch database first, then swap if it looks right):
+
+```sh
+docker compose exec -T db psql -U web -d web -c 'create database restore_test'
+zcat backups/web-YYYYMMDD.sql.gz | docker compose exec -T db psql -U web -d restore_test
+```
+
+Deleting a comment is allowed only for its author and the owner (`deleteComment` in `src/app/actions.ts`).
+
 ## Rollback
 
 Pin an older image in `compose.yaml` (`image: ghcr.io/rezhanoe/rezhanoe-web:sha-abc1234`) and `docker compose up -d`. Remove the pin to resume auto-updates.
