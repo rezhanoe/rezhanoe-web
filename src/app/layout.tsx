@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
+import { Spotlight } from "@/components/motion";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto max-w-3xl">{children}</div>
         </main>
         <SiteFooter />
+        <Spotlight />
       </body>
     </html>
   );

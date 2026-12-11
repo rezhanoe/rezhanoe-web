@@ -106,3 +106,8 @@ body {
 @keyframes art-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .art-grow { transform-box: fill-box; transform-origin: left; animation: art-grow 4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .art-grow { animation: none; } }
+
+/* Pointer spotlight (see Spotlight in components/motion.tsx); only on devices that hover. */
+@media (hover: hover) {
+  [data-spotlight] { background-image: radial-gradient(260px circle at var(--x, -999px) var(--y, -999px), color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%); }
+}

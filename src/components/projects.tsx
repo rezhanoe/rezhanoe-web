@@ -26,10 +26,10 @@ export function Projects({ limit }: { limit?: number }) {
             <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
           </>
         );
-        const cls = "group block h-full p-4 transition hover:bg-tint";
+        const cls = "group block h-full p-4 transition";
         return (
           <li key={p.name} className="screen-line-bottom border-line sm:odd:border-r">
-            {p.href ? <a href={p.href} {...ext(p.href)} className={cls}>{body}</a> : <div className={cls}>{body}</div>}
+            {p.href ? <a href={p.href} {...ext(p.href)} data-spotlight className={cls}>{body}</a> : <div data-spotlight className={cls}>{body}</div>}
           </li>
         );
       })}

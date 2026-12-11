@@ -1,5 +1,6 @@
 import { Briefcase, ChevronsUpDown } from "lucide-react";
 import { experience } from "@/content/cv";
+import { TimelineFill } from "./motion";
 
 // Company with a timeline of positions; each position opens to its achievements.
 export function Experience({ openFirst = true, openAll = false }: { openFirst?: boolean; openAll?: boolean }) {
@@ -19,6 +20,7 @@ export function Experience({ openFirst = true, openAll = false }: { openFirst?: 
         </p>
       </div>
       <ol className="relative space-y-2 before:absolute before:top-2 before:bottom-2 before:left-3 before:w-px before:bg-line">
+        <TimelineFill />
         {experience.map((job, i) => (
           <li key={job.period}>
             <details open={openAll || (openFirst && i === 0)} className="group">
