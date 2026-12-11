@@ -19,8 +19,11 @@ for (const path of pages) {
   });
 }
 
+// Live, Cloudflare Access sends guests to its login first; the container itself shows the private notice.
 test("lab is closed to guests", async () => {
-  const html = await (await fetch(base + "/lab")).text();
+  const res = await fetch(base + "/lab", { redirect: "manual" });
+  if (res.status === 302) return assert.match(res.headers.get("location") ?? "", /^https:\/\/[\w-]+\.cloudflareaccess\.com\//);
+  const html = await res.text();
   assert.match(html, /This area is private/);
   assert.doesNotMatch(html, /Containers|Add a note/);
 });

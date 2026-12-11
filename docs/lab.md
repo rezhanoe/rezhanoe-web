@@ -5,7 +5,7 @@
 ## Access
 
 - The app shows it only to the owner (`OWNER_EMAIL`, verified by GitHub or Google). Everyone else sees "This area is private", and the page is `noindex`.
-- Defense in depth: put a Cloudflare Access application (email one-time PIN, owner's email only) on `rezhanoe.com/lab*`. Done in the Cloudflare dashboard, not in this repo.
+- Defense in depth: a Cloudflare Access application covers `rezhanoe.com/lab` and its subpaths (owner's email only, 24h session). Guests get a 302 to the Access login before reaching the app. It is managed in the Cloudflare dashboard, not in this repo.
 
 ## Notes
 
