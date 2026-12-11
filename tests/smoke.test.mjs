@@ -34,6 +34,10 @@ test("unknown blog post shows not found", async () => {
   assert.match(html, /noindex/);
 });
 
+test("stats proxy exposes only the tracker", async () => {
+  assert.equal((await fetch(base + "/stats/api/auth/login", { method: "POST" })).status, 404);
+});
+
 test("health", async () => {
   const res = await fetch(base + "/api/health");
   assert.deepEqual(await res.json(), { ok: true });

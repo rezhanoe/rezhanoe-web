@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { pageViews } from "@/lib/umami";
 import { ArrowLeft } from "lucide-react";
 import { profile } from "@/content/profile";
 import { posts } from "@/content/posts";
@@ -36,6 +39,7 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             {post.draft && <span className="rounded-md bg-accent-2 px-1.5 py-0.5 font-mono text-xs font-medium text-white">Draft</span>}
             <time className="font-mono text-xs text-muted-foreground">{post.date}</time>
+            <Suspense fallback={null}><Views path={`/blog/${slug}`} /></Suspense>
             {post.tags.map((t) => <Tag key={t}>{t}</Tag>)}
           </div>
         </div>
@@ -57,4 +61,10 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
       <div className="h-6 border-x border-line" aria-hidden />
     </>
   );
+}
+
+async function Views({ path }: { path: string }) {
+  await connection();
+  const n = await pageViews(path);
+  return n === null ? null : <span className="font-mono text-xs text-muted-foreground">{n.toLocaleString("en")} {n === 1 ? "view" : "views"}</span>;
 }

@@ -5,6 +5,7 @@ import { desc } from "drizzle-orm";
 import { db } from "@/db";
 import { labNote } from "@/db/app-schema";
 import { getSession, isOwner } from "@/lib/auth";
+import { siteStats, type Metric } from "@/lib/umami";
 import { Divider, PageTitle, Panel } from "@/components/panel";
 import { deleteNote } from "./actions";
 import { NoteForm } from "./note-form";
@@ -40,6 +41,10 @@ async function LabBody() {
   const changelog = notes.filter((n) => n.kind === "changelog");
   return (
     <>
+      <Suspense fallback={<Panel title="Visitors"><p className="p-4 text-sm text-muted-foreground">Loading stats…</p></Panel>}>
+        <Visitors />
+      </Suspense>
+      <Divider />
       <Panel title="Proxmox guests" action={guests && <span className="font-mono text-xs text-muted-foreground">updated {guests.updated.toISOString().slice(0, 16).replace("T", " ")} UTC</span>}>
         {guests ? (
           <ul className="divide-y divide-line text-sm">
@@ -121,4 +126,35 @@ async function readTsv(path: string) {
   } catch {
     return null; // no file yet
   }
+}
+
+// Last 30 days from Umami, read server-side with a view-only account.
+async function Visitors() {
+  const data = await siteStats(30);
+  if (!data) return <Panel title="Visitors"><p className="p-4 text-sm text-muted-foreground">Umami is not reachable. Check the stack at /opt/stacks/umami.</p></Panel>;
+  const { stats, pages, referrers, countries } = data;
+  const list = (title: string, rows: Metric[]) => (
+    <div className="p-4">
+      <h3 className="font-mono text-xs text-muted-foreground uppercase">{title}</h3>
+      {rows.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">Nothing yet.</p> : (
+        <ul className="mt-2 space-y-1 text-sm">
+          {rows.map((r) => <li key={r.x} className="flex justify-between gap-3"><span className="truncate">{r.x || "(direct)"}</span><span className="font-mono text-xs">{r.y}</span></li>)}
+        </ul>
+      )}
+    </div>
+  );
+  return (
+    <Panel title="Visitors" action={<span className="font-mono text-xs text-muted-foreground">last 30 days</span>}>
+      <dl className="grid grid-cols-3 divide-x divide-line border-b border-line text-center">
+        {([["Visitors", stats.visitors], ["Visits", stats.visits], ["Pageviews", stats.pageviews]] as const).map(([k, v]) => (
+          <div key={k} className="p-4"><dt className="font-mono text-xs text-muted-foreground uppercase">{k}</dt><dd className="mt-1 text-2xl font-semibold">{v}</dd></div>
+        ))}
+      </dl>
+      <div className="grid divide-line sm:grid-cols-3 sm:divide-x">
+        {list("Top pages", pages)}
+        {list("Referrers", referrers)}
+        {list("Countries", countries)}
+      </div>
+    </Panel>
+  );
 }

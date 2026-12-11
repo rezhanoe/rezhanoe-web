@@ -11,6 +11,8 @@ export const profile = {
   photo: { light: "/profile-light.jpg", dark: "/profile-dark.jpg" },
   email: "rezhanoe@yahoo.com",
   siteUrl: "https://rezhanoe.com",
+  // Public Umami website id (it ships in the tracker tag anyway).
+  umamiSite: "f1556d29-97e7-479e-a369-6fc6194de12f",
   links: {
     linkedin: "https://www.linkedin.com/in/rezhanoe",
     github: "https://github.com/rezhanoe",
