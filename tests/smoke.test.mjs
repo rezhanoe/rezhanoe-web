@@ -69,7 +69,8 @@ test("search engines get a sitemap, closed private paths and structured data", a
   assert.match(robots, /Sitemap: https:\/\/rezhanoe\.com\/sitemap\.xml/);
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
   assert.match(sitemap, /<loc>https:\/\/rezhanoe\.com\/cv<\/loc>/);
-  assert.doesNotMatch(sitemap, /lab|building-rezhanoe-com/); // no private or draft pages
+  assert.doesNotMatch(sitemap, /\/lab/); // no private pages
+  assert.match(sitemap, /\/blog\/building-rezhanoe-com/); // published posts are listed
   const home = await (await fetch(base + "/")).text();
   assert.match(home, /"@type":"Person"/);
   assert.match(home, /rel="canonical" href="https:\/\/rezhanoe\.com"/);

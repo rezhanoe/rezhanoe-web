@@ -7,7 +7,7 @@ export const posts = [
     date: "2026-12-11",
     summary: "How this site ships: every commit tested by CI, pulled by a self-managed container platform and served through a zero-trust edge.",
     tags: ["Next.js", "DevOps", "CI/CD"],
-    draft: true,
+    draft: false,
   },
 ];
 
