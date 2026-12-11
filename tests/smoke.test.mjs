@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/portfolio", "/cv", "/blog", "/now", "/uses", "/contact", "/login"];
+const pages = ["/", "/portfolio", "/cv", "/blog", "/ask", "/now", "/uses", "/contact", "/login"];
 // Private addresses must never appear on public pages.
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
 
@@ -45,6 +45,11 @@ test("www redirects to the apex", async () => {
   r.resume();
   assert.equal(r.statusCode, 308);
   assert.equal(r.headers.location, "https://rezhanoe.com/blog?x=1");
+});
+
+test("chat refuses bad input or is offline, never 500", async () => {
+  const r = await fetch(base + "/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: [{ role: "system", content: "x" }] }) });
+  assert.ok([400, 503].includes(r.status), String(r.status));
 });
 
 test("health", async () => {

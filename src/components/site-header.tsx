@@ -13,6 +13,7 @@ const nav = [
   ["/portfolio", "Portfolio"],
   ["/cv", "CV"],
   ["/blog", "Blog"],
+  ["/ask", "Ask"],
   ["/now", "Now"],
   ["/uses", "Uses"],
   ["/contact", "Contact"],

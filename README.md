@@ -40,4 +40,5 @@ npm test                                 # smoke test: every page 200, no privat
 - [Private lab](docs/lab.md)
 - [Blog](docs/blog.md)
 - [Analytics](docs/analytics.md)
+- [Ask about Rezha](docs/chat.md)
 - [Roadmap](docs/roadmap.md)
