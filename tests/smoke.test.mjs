@@ -29,10 +29,13 @@ test("blog post renders with a LinkedIn share link", async () => {
   assert.match(html, /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Frezhanoe\.com%2Fblog%2Fbuilding-rezhanoe-com/);
 });
 
+// The first render of an unlisted slug streams, so the status can be 200; the page is still the 404 and noindex.
 test("unknown blog post is the site's 404", async () => {
   const r = await fetch(base + "/blog/nope");
-  assert.equal(r.status, 404);
-  assert.match(await r.text(), /Page not found/);
+  const html = await r.text();
+  assert.ok([200, 404].includes(r.status), String(r.status));
+  assert.match(html, /Page not found/);
+  assert.match(html, /noindex/);
 });
 
 test("stats proxy exposes only the tracker", async () => {
