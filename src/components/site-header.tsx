@@ -67,7 +67,7 @@ async function Account() {
   const owner = isOwner(session.user);
   const { name, image } = session.user;
   return (
-    <Link href={owner ? "/lab" : "/login"} title={owner ? "Owner · open the lab" : `Signed in as ${name}`} className="ml-1 flex h-9 items-center gap-2 rounded-md border border-line pr-2.5 pl-1 text-sm transition hover:border-accent hover:bg-tint">
+    <Link href="/login" title={`Signed in as ${name} · account and sign out`} className="ml-1 flex h-9 items-center gap-2 rounded-md border border-line pr-2.5 pl-1 text-sm transition hover:border-accent hover:bg-tint">
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element -- OAuth avatar on a remote host
         <img src={image} alt="" className="size-7 rounded" />
