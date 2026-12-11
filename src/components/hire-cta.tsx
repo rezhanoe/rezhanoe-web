@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Linkedin, Whatsapp } from "./brand-icons";
 import { Network } from "./profile-header";
+import { ext } from "./panel";
 
 // Closing call to action in the same language as the hero: type on the page, amber light, network line art.
 export function HireCta() {
@@ -29,7 +30,7 @@ export function HireCta() {
           { icon: Linkedin, label: "LinkedIn", sub: "in/rezhanoe", href: profile.links.linkedin },
           { icon: Mail, label: "Email", sub: profile.email, href: `mailto:${profile.email}` },
         ].map(({ icon: Icon, label, sub, href, primary }) => (
-          <a key={label} href={href} className={`group flex items-center gap-3 border-line p-4 transition max-sm:not-last:border-b sm:not-last:border-r ${primary ? "bg-accent text-navy hover:brightness-105" : "hover:bg-tint"}`}>
+          <a key={label} href={href} {...ext(href)} className={`group flex items-center gap-3 border-line p-4 transition max-sm:not-last:border-b sm:not-last:border-r ${primary ? "bg-accent text-navy hover:brightness-105" : "hover:bg-tint"}`}>
             <span className={`grid size-10 place-items-center rounded-lg transition group-hover:-translate-y-0.5 bg-navy text-accent`}><Icon className="size-5" /></span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">{label}</span>

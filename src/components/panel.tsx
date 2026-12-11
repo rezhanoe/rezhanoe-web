@@ -31,3 +31,6 @@ export function PageTitle({ title, lead }: { title: string; lead?: string }) {
     </Panel>
   );
 }
+
+// Off-site links open in a new tab so visitors keep this site open.
+export const ext = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});

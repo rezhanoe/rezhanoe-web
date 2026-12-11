@@ -94,3 +94,15 @@ body {
     translate: 0 8px;
   }
 }
+
+/* Project illustrations: lines flow, bars rise, dots blink. All stop under reduced motion. */
+@keyframes art-flow { to { stroke-dashoffset: -20; } }
+@keyframes art-rise { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes art-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.art-flow { stroke-dasharray: 4 6; animation: art-flow 1.2s linear infinite; }
+.art-rise { transform-box: fill-box; transform-origin: bottom; animation: art-rise 3s ease-in-out infinite; }
+.art-blink { animation: art-blink 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .art-flow, .art-rise, .art-blink { animation: none; } }
+@keyframes art-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.art-grow { transform-box: fill-box; transform-origin: left; animation: art-grow 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .art-grow { animation: none; } }

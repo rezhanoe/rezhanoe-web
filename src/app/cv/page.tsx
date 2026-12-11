@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Linkedin } from "@/components/brand-icons";
 import { profile } from "@/content/profile";
 import { education, recognition, skills } from "@/content/cv";
-import { Divider, PageTitle, Panel, Tag } from "@/components/panel";
+import { Divider, ext, PageTitle, Panel, Tag } from "@/components/panel";
 import { Experience } from "@/components/experience";
 
 export const metadata: Metadata = { title: "CV" };
@@ -12,7 +12,7 @@ export default function CV() {
     <>
       <PageTitle title="Curriculum vitae" lead="Eleven years of GxP manufacturing IT at Kalbe Group, from business analyst to system owner." />
       <Panel>
-        <a href={profile.links.linkedin} className="group flex items-center gap-3 p-4 transition hover:bg-tint">
+        <a href={profile.links.linkedin} {...ext(profile.links.linkedin)} className="group flex items-center gap-3 p-4 transition hover:bg-tint">
           <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Linkedin className="size-5" /></span>
           <span>
             <span className="block font-medium">Need a PDF for your hiring system?</span>

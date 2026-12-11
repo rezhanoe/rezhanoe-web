@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Github, Linkedin, Whatsapp } from "@/components/brand-icons";
-import { Divider, PageTitle, Panel } from "@/components/panel";
+import { Divider, ext, PageTitle, Panel } from "@/components/panel";
 
 export const metadata: Metadata = { title: "Contact" };
 
@@ -21,7 +21,7 @@ export default function Contact() {
         <ul className="divide-y divide-line">
           {items.map(({ icon: Icon, label, text, href }) => (
             <li key={label}>
-              <a href={href} className="group flex items-center gap-4 p-4 transition hover:bg-tint">
+              <a href={href} {...ext(href)} className="group flex items-center gap-4 p-4 transition hover:bg-tint">
                 <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Icon className="size-5" /></span>
                 <span>
                   <span className="block text-sm text-muted-foreground">{label}</span>

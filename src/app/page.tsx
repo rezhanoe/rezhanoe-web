@@ -3,7 +3,7 @@ import { Briefcase, FileText, Mail, MapPin, Plane } from "lucide-react";
 import { Github, Linkedin } from "@/components/brand-icons";
 import { profile } from "@/content/profile";
 import { education, recognition, skills } from "@/content/cv";
-import { Divider, Panel, Tag } from "@/components/panel";
+import { Divider, ext, Panel, Tag } from "@/components/panel";
 import { ProfileHeader } from "@/components/profile-header";
 import { Experience } from "@/components/experience";
 import { Projects } from "@/components/projects";
@@ -34,13 +34,13 @@ export default function Home() {
           {overview.map(({ icon: Icon, text, href }) => (
             <li key={text} className="flex items-center gap-3">
               <span className="grid size-7 shrink-0 place-items-center rounded-md border border-line bg-card text-muted-foreground"><Icon className="size-3.5" /></span>
-              {href ? <a href={href} className="link">{text}</a> : text}
+              {href ? <a href={href} {...ext(href)} className="link">{text}</a> : text}
             </li>
           ))}
         </ul>
         <div className="grid border-t border-line sm:grid-cols-3">
           {socials.map(({ icon: Icon, label, handle, href }) => (
-            <a key={label} href={href} className="group flex items-center gap-3 border-line p-4 transition hover:bg-tint max-sm:border-b sm:not-last:border-r">
+            <a key={label} href={href} {...ext(href)} className="group flex items-center gap-3 border-line p-4 transition hover:bg-tint max-sm:border-b sm:not-last:border-r">
               <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Icon className="size-5" /></span>
               <span>
                 <span className="block font-medium">{label}</span>

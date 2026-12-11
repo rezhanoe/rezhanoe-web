@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { Suspense } from "react";
+import { LogIn } from "lucide-react";
+import { getSession, isOwner } from "@/lib/auth";
+import { Github } from "./brand-icons";
+import { ext } from "./panel";
 import { ThemeToggle } from "./theme-toggle";
 
 const nav = [
@@ -28,6 +33,9 @@ export function SiteHeader() {
         </nav>
         <span className="mx-1 h-5 w-px bg-line" aria-hidden />
         <ThemeToggle />
+        <Suspense fallback={<SignInLink />}>
+          <Account />
+        </Suspense>
       </div>
     </header>
   );
@@ -35,6 +43,35 @@ export function SiteHeader() {
 
 const repo = "https://github.com/rezhanoe/rezhanoe-web";
 const sha = process.env.GIT_SHA ?? "dev";
+
+function SignInLink() {
+  return (
+    <Link href="/login" className="ml-1 flex h-9 items-center gap-1.5 rounded-md border border-line px-2.5 text-sm font-medium transition hover:border-accent hover:bg-tint active:scale-95">
+      <LogIn className="size-4" />
+      <span className="max-sm:sr-only">Sign in</span>
+    </Link>
+  );
+}
+
+// Guests sign in to like and comment; the owner gets the lab.
+async function Account() {
+  // A database hiccup must never take the header (and so every page) down.
+  const session = await getSession().catch(() => null);
+  if (!session) return <SignInLink />;
+  const owner = isOwner(session.user);
+  const { name, image } = session.user;
+  return (
+    <Link href={owner ? "/lab" : "/login"} title={owner ? "Owner · open the lab" : `Signed in as ${name}`} className="ml-1 flex h-9 items-center gap-2 rounded-md border border-line pr-2.5 pl-1 text-sm transition hover:border-accent hover:bg-tint">
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element -- OAuth avatar on a remote host
+        <img src={image} alt="" className="size-7 rounded" />
+      ) : (
+        <span className="grid size-7 place-items-center rounded bg-navy text-xs font-bold text-accent">{name.slice(0, 1)}</span>
+      )}
+      <span className="max-sm:sr-only">{owner ? "Owner" : "Guest"}</span>
+    </Link>
+  );
+}
 
 export function SiteFooter() {
   const links = [
@@ -55,14 +92,15 @@ export function SiteFooter() {
             </div>
           </div>
           <nav aria-label="Contact" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {links.map(([label, href]) => <a key={label} href={href} className="link">{label}</a>)}
+            {links.map(([label, href]) => <a key={label} href={href} {...ext(href)} className="link">{label}</a>)}
           </nav>
         </div>
         <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-4 py-3 font-mono text-xs text-muted-foreground">
           <span className="mr-auto">© {profile.name}</span>
           <span>Built in public on a homelab</span>
-          <a href={sha === "dev" ? repo : `${repo}/commit/${sha}`} className="link">{sha}</a>
-          <Link href="/login" className="link">Sign in</Link>
+          <a href={sha === "dev" ? repo : `${repo}/commit/${sha}`} {...ext(repo)} aria-label={`Source on GitHub, build ${sha}`} title={`Build ${sha}`} className="transition hover:text-foreground">
+            <Github className="size-4" />
+          </a>
         </p>
       </div>
     </footer>
