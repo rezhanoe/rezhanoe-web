@@ -18,8 +18,8 @@ State at launch (2026-12-11). Tick the open items as they are done.
 ## Owner to do
 
 - [ ] Sign in as the owner (passkey) and open `/lab`
-- [ ] Sign in as a guest with GitHub and with Google; like and comment on a post, then delete the comment
-- [ ] Rotate the GitHub and Google OAuth client secrets (they were handled during setup), then update the server's `.env`
+- [x] Sign in as a guest with GitHub and with Google; like and comment on a post, then delete the comment
+- [x] Rotate the GitHub and Google OAuth client secrets and update the server's `.env`; delete the old secrets in both consoles
 
 ## Optional
 
