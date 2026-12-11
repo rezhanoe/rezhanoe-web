@@ -42,3 +42,7 @@ Pin an older image in `compose.yaml` (`image: ghcr.io/rezhanoe/rezhanoe-web:sha-
 curl -fs http://<BIND_IP>:3200/api/health   # {"ok":true}
 docker logs --tail 50 rezhanoe-web
 ```
+
+## If the repo is ever recreated
+
+The GHCR package keeps its Actions access per repository id, so a recreated repo cannot push (`permission_denied: write_package`). In the package settings, under Manage Actions access, remove the old entry and add `rezhanoe-web` with the Write role. The image carries `org.opencontainers.image.source`, so a newly created package links itself.
