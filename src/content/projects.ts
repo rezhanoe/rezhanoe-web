@@ -25,11 +25,11 @@ export const projects = [
   },
   {
     art: "gateway",
-    name: "Homelab AI gateway",
+    name: "LLM gateway",
     result: "One endpoint for every model",
-    tags: ["LiteLLM", "Docker", "Proxmox", "Postgres"],
+    tags: ["LiteLLM", "Docker", "Postgres"],
     summary:
-      "An OpenAI-compatible endpoint in front of several models, with JSON logs and usage tracking in Postgres, behind a zero-trust edge.",
+      "An OpenAI-compatible endpoint in front of several models, with a scoped key, rate limits, JSON logs and usage tracking per app, behind a zero-trust edge.",
   },
   {
     art: "database",
@@ -58,7 +58,7 @@ export const projects = [
     name: "rezhanoe.com (this site)",
     result: "Every commit tested, then shipped",
     tags: ["Next.js", "TypeScript", "GitHub Actions", "Docker"],
-    summary: "Built in public: CI tests the container image, the homelab pulls it, and a Cloudflare Tunnel serves it.",
+    summary: "Built in public with AI agents: CI tests the container image against a real database, deploys are automated, and a zero-trust edge serves it.",
     href: "https://github.com/rezhanoe/rezhanoe-web",
   },
 ];

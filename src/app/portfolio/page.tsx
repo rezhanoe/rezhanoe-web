@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Portfolio" };
 export default function Portfolio() {
   return (
     <>
-      <PageTitle title="Portfolio" lead="Work systems are internal to Kalbe Group, so they are described here without code or screenshots. Homelab and open-source work links to the source." />
+      <PageTitle title="Portfolio" lead="Work systems are internal to Kalbe Group, so they are described here without code or screenshots. Personal and open-source work links to the source." />
       <Divider />
       <Panel title="Projects">
         <Projects />

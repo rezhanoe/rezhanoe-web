@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Ask", description: "Ask an AI assist
 export default function Ask() {
   return (
     <>
-      <PageTitle title="Ask about Rezha" lead="An assistant that answers from this site's content, running on my own homelab." />
+      <PageTitle title="Ask about Rezha" lead="An assistant that answers from this site's content, running on self-hosted infrastructure." />
       <Divider />
       <Panel>
         <Chat />

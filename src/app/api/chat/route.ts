@@ -1,6 +1,6 @@
 import { CHAT_LIMITS, cleanMessages, systemPrompt } from "@/lib/chat-rules";
 
-// OpenAI-compatible endpoint on the homelab LiteLLM. Unset means the chat is off.
+// OpenAI-compatible endpoint on the self-hosted LiteLLM gateway. Unset means the chat is off.
 const { LLM_URL, LLM_API_KEY, LLM_MODEL } = process.env;
 
 // shortcut: per-process memory, resets on restart and is per container; move to Postgres if it ever runs as more than one replica.

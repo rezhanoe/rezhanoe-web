@@ -3,23 +3,40 @@ import { Divider, PageTitle, Panel } from "@/components/panel";
 
 export const metadata: Metadata = { title: "Uses" };
 
-// Public page: never list IPs, ports, hostnames or internal URLs here (tests/smoke.test.mjs checks).
+// Public page: capabilities and stack only. No hardware, hostnames, addresses, ports or topology (tests/smoke.test.mjs checks).
 const uses: Record<string, string[]> = {
-  
-  "Homelab platform": [
-    "A self-managed container platform in separate network zones",
-    "Docker with a compose manager",
-    "Cloudflare Tunnel and Nginx Proxy Manager in front of everything public",
-    
+  "AI agents in production": [
+    "Parallel, multi-agent sessions that ship this site end to end: code, tests, CI, deploys and documentation",
+    "MCP integrations that give agents browser, GitHub and infrastructure tools",
+    "Agent-driven operations: automated deployments, health checks, incident notifications and runbooks written from the change history",
+    "An LLM gateway: one OpenAI-compatible endpoint across several models, with a scoped key, rate limits and usage tracking per app",
+    "Ask about Rezha: an assistant on this site that answers only from its own content",
   ],
-  "Self-hosted apps": ["LiteLLM (one OpenAI-compatible endpoint for several models)", "n8n", "Nextcloud", "Grafana, Prometheus, Uptime Kuma, Dozzle", "Apprise for notifications"],
-  Development: ["C# / .NET, SQL Server, Next.js, Python", "GitHub Actions and GitHub Container Registry", "code-server (VS Code in the browser)"],
+  Guardrails: [
+    "Secret scanning before anything is published or stored",
+    "Human-in-the-loop approval for destructive, outward-facing or credential actions",
+    "Least privilege: fine-grained tokens, view-only service accounts and a separate key per app",
+    "Every change tested by CI against a real database before it ships",
+  ],
+  "Engineering stack": [
+    "C# / .NET and ASP.NET Core, SQL Server and T-SQL",
+    "Next.js, React and TypeScript; PostgreSQL with Drizzle",
+    "Python for tooling, testing and model evaluation",
+    "Integration: REST, RabbitMQ, ETL, XML / JSON with Oracle ERP and Blue Yonder",
+  ],
+  "Delivery and platform": [
+    "GitHub Actions to GitHub Container Registry, with the release image smoke-tested before publish",
+    "A self-managed container platform with automated, pull-based deploys",
+    "A zero-trust edge: no inbound ports, TLS end to end",
+    "Observability and alerting: metrics, dashboards, uptime checks and cookieless analytics",
+    "Workflow automation with n8n",
+  ],
 };
 
 export default function Uses() {
   return (
     <>
-      <PageTitle title="Uses" lead="The hardware and software behind my homelab and daily work." />
+      <PageTitle title="Uses" lead="The stack and AI tooling I use to build, ship and run production software." />
       {Object.entries(uses).map(([group, items]) => (
         <div key={group}>
           <Divider />

@@ -11,7 +11,7 @@ export default function Blog() {
       <PageTitle title="Blog" lead="Notes on pharma manufacturing systems, integration and applied AI." />
       <Divider />
       <Panel>
-        {published.length === 0 && <p className="p-4 text-muted-foreground">First post coming soon.</p>}
+        {published.length === 0 && <p className="p-4 text-muted-foreground">Posts on pharma systems integration and applied AI are published here.</p>}
         <ul className="divide-y divide-line">
           {published.map((p) => (
             <li key={p.slug}>

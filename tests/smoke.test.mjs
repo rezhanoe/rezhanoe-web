@@ -3,8 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/portfolio", "/cv", "/blog", "/ask", "/now", "/uses", "/contact", "/login"];
-// Private addresses must never appear on public pages.
+const pages = ["/", "/portfolio", "/cv", "/blog", "/ask", "/now", "/uses", "/contact", "/login", "/blog/building-rezhanoe-com"];
+// Public pages show capabilities, never internals: tooling names, container ids, host:port or topology words.
+const privateInfra = /\bWAHA\b|\bpct (exec|push)\b|\bCT ?1\d\d\b|\b(localhost|\d{1,3}(\.\d{1,3}){3}):\d{2,5}\b|homelab|proxmox|tailscale|\/opt\/stacks/i;
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
 
 for (const path of pages) {
@@ -13,6 +14,7 @@ for (const path of pages) {
     assert.equal(res.status, 200);
     const html = await res.text();
     assert.doesNotMatch(html, privateIp, `private IP leaked on ${path}`);
+    assert.doesNotMatch(html, privateInfra, `private infrastructure detail on ${path}`);
   });
 }
 
@@ -82,6 +84,11 @@ test("CV is a page, not a public PDF", async () => {
 
 test("unknown page is 404", async () => {
   assert.equal((await fetch(base + "/nope")).status, 404);
+});
+
+test("the infrastructure check itself catches leaks", () => {
+  for (const leak of ["WAHA + Apprise", "pct exec <ctid>", "on CT 199", "10.0.0.5:3300", "localhost:4000", "my Homelab", "Proxmox VE", "/opt/stacks/x"]) assert.match(leak, privateInfra, leak);
+  for (const ok of ["Next.js 16.5.1", "at 12:30", "2026-12-11", "Zero-trust edge"]) assert.doesNotMatch(ok, privateInfra, ok);
 });
 
 test("the IP check itself catches leaks", () => {

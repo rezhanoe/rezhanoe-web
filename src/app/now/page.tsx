@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Now" };
 const updated = "December 2026";
 const now = [
   ["At work", "Building eTesting Phase 2: ASP.NET Core and Next.js, with REST and RabbitMQ integration to Oracle ERP."],
-  ["Learning", "AI engineering in my homelab: an LLM gateway, retrieval over my own documents, and evaluation with real confidence intervals."],
-  ["Building", "This site, in public and stage by stage: portfolio first, then comments, a blog and an assistant that answers questions about my work."],
+  ["Building with AI", "Agentic engineering: multi-agent coding workflows, an LLM gateway, retrieval over my own documents, and model evaluation with confidence intervals."],
+  ["Building", "This site, in public: portfolio, blog, comments, analytics and an AI assistant that answers questions about my work, shipped by AI agents under CI."],
 ];
 
 export default function Now() {

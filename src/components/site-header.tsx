@@ -8,6 +8,7 @@ import { getSession, isOwner } from "@/lib/auth";
 import { Github } from "./brand-icons";
 import { ext } from "./panel";
 import { ThemeToggle } from "./theme-toggle";
+import { published } from "@/content/posts";
 
 const nav = [
   ["/portfolio", "Portfolio"],
@@ -17,7 +18,7 @@ const nav = [
   ["/now", "Now"],
   ["/uses", "Uses"],
   ["/contact", "Contact"],
-] as const;
+].filter(([href]) => href !== "/blog" || published.length > 0); // no empty blog in the menu
 
 export function SiteHeader() {
   return (
@@ -103,7 +104,7 @@ export function SiteFooter() {
         </div>
         <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-4 py-3 font-mono text-xs text-muted-foreground">
           <span className="mr-auto">© {profile.name}</span>
-          <span>Built in public on a homelab</span>
+          <span>Built in public, shipped by CI</span>
           <a href={sha === "dev" ? repo : `${repo}/commit/${sha}`} {...ext(repo)} aria-label={`Source on GitHub, build ${sha}`} title={`Build ${sha}`} className="transition hover:text-foreground">
             <Github className="size-4" />
           </a>

@@ -103,7 +103,7 @@ const arts: Record<string, React.ReactNode> = {
       <text x="120" y="90" textAnchor="middle" style={label}>21 tests passing</text>
     </>
   ),
-  // commit to live: CI, image, homelab
+  // commit to live: CI, image, deploy
   site: (
     <>
       <line x1="40" y1="48" x2="200" y2="48" className={flow} />

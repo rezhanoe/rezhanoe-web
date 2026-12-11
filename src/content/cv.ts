@@ -57,7 +57,7 @@ export const skills: Record<string, string[]> = {
   Data: ["SQL Server", "T-SQL", "Stored procedures", "ETL", "Performance tuning", "Pentaho"],
   Integration: ["REST APIs", "XML / JSON", "RabbitMQ", "Oracle ERP", "Blue Yonder", "WSO2 / Kong"],
   Regulatory: ["GAMP 5", "CSV", "IQ / OQ / PQ", "URS / FSDS", "ALCOA+", "GMP (CPOB)", "SPC"],
-  "AI & infra": ["LiteLLM", "Docker", "Proxmox", "Postgres", "GitHub Actions"],
+  "AI & infra": ["MCP", "LiteLLM", "Docker", "Postgres", "GitHub Actions"],
 };
 
 export const recognition = [
