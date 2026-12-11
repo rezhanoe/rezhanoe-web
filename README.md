@@ -60,4 +60,4 @@ The assistant reads the same content files, so editing them updates its answers 
 
 ## Docs
 
-[Deploy](docs/deploy.md) · [Auth, comments, likes](docs/auth.md) · [Blog](docs/blog.md) · [Analytics](docs/analytics.md) · [Assistant](docs/chat.md) · [Private lab](docs/lab.md) · [Roadmap](docs/roadmap.md)
+[Launch checklist](docs/launch-checklist.md) · [Deploy](docs/deploy.md) · [Auth, comments, likes](docs/auth.md) · [Blog](docs/blog.md) · [Analytics](docs/analytics.md) · [Assistant](docs/chat.md) · [Private lab](docs/lab.md) · [Roadmap](docs/roadmap.md)
