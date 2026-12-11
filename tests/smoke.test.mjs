@@ -12,7 +12,8 @@ for (const path of pages) {
   test(`GET ${path}`, async () => {
     const res = await fetch(base + path);
     assert.equal(res.status, 200);
-    const html = await res.text();
+    // The CDN prepends a list of blocked AI crawlers to robots.txt; bot names are not our content.
+    const html = (await res.text()).replace(/^User-agent:.*$/gim, "");
     assert.doesNotMatch(html, privateIp, `private IP leaked on ${path}`);
     assert.doesNotMatch(html, privateInfra, `private infrastructure detail on ${path}`);
   });
