@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: { formats: ["image/avif", "image/webp"] },
   // The apex is canonical: OAuth callbacks and cookies live there only.
-  redirects: async () => [{ source: "/:path*", has: [{ type: "host", value: "www.rezhanoe.com" }], destination: "https://rezhanoe.com/:path*", permanent: true }],
+  redirects: async () => [
+    { source: "/ask", destination: "/#chat", permanent: false }, // the assistant is a widget on every page now
+    { source: "/:path*", has: [{ type: "host", value: "www.rezhanoe.com" }], destination: "https://rezhanoe.com/:path*", permanent: true }],
   turbopack: {
     rules: {
       "*.css": {

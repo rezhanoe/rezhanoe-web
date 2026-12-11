@@ -3,9 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/portfolio", "/cv", "/blog", "/ask", "/now", "/uses", "/contact", "/login", "/blog/building-rezhanoe-com"];
+const pages = ["/", "/portfolio", "/cv", "/blog", "/now", "/uses", "/contact", "/login", "/blog/building-rezhanoe-com"];
 // Public pages show capabilities, never internals: tooling names, container ids, host:port or topology words.
-const privateInfra = /\bWAHA\b|\bpct (exec|push)\b|\bCT ?1\d\d\b|\b(localhost|\d{1,3}(\.\d{1,3}){3}):\d{2,5}\b|homelab|proxmox|tailscale|\/opt\/stacks/i;
+const privateInfra = /\bWAHA\b|\bpct (exec|push)\b|\bCT ?1\d\d\b|\b(localhost|\d{1,3}(\.\d{1,3}){3}):\d{2,5}\b|homelab|proxmox|tailscale|claude|anthropic|\/opt\/stacks/i;
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
 
 for (const path of pages) {
@@ -54,6 +54,12 @@ test("chat refuses bad input or is offline, never 500", async () => {
   assert.ok([400, 503].includes(r.status), String(r.status));
 });
 
+test("/ask opens the chat widget on the home page", async () => {
+  const r = await fetch(base + "/ask", { redirect: "manual" });
+  assert.equal(r.status, 307);
+  assert.match(r.headers.get("location"), /\/#chat$/);
+});
+
 test("health", async () => {
   const res = await fetch(base + "/api/health");
   assert.deepEqual(await res.json(), { ok: true });
@@ -87,7 +93,7 @@ test("unknown page is 404", async () => {
 });
 
 test("the infrastructure check itself catches leaks", () => {
-  for (const leak of ["WAHA + Apprise", "pct exec <ctid>", "on CT 199", "10.0.0.5:3300", "localhost:4000", "my Homelab", "Proxmox VE", "/opt/stacks/x"]) assert.match(leak, privateInfra, leak);
+  for (const leak of ["WAHA + Apprise", "pct exec <ctid>", "on CT 199", "10.0.0.5:3300", "localhost:4000", "my Homelab", "Proxmox VE", "/opt/stacks/x", "Claude Code", "by Anthropic"]) assert.match(leak, privateInfra, leak);
   for (const ok of ["Next.js 16.5.1", "at 12:30", "2026-12-11", "Zero-trust edge"]) assert.doesNotMatch(ok, privateInfra, ok);
 });
 

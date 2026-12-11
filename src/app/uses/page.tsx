@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Uses" };
 // Public page: capabilities and stack only. No hardware, hostnames, addresses, ports or topology (tests/smoke.test.mjs checks).
 const uses: Record<string, string[]> = {
   "AI agents in production": [
-    "Parallel, multi-agent sessions that ship this site end to end: code, tests, CI, deploys and documentation",
+    "Multi-agent AI workflows I design and run to ship this site end to end: code, tests, CI, deploys and documentation",
     "MCP integrations that give agents browser, GitHub and infrastructure tools",
     "Agent-driven operations: automated deployments, health checks, incident notifications and runbooks written from the change history",
     "An LLM gateway: one OpenAI-compatible endpoint across several models, with a scoped key, rate limits and usage tracking per app",
