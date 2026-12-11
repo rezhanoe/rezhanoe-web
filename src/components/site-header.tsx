@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { ThemeToggle } from "./theme-toggle";
-import pkg from "../../package.json";
 
 const nav = [
   ["/portfolio", "Portfolio"],
@@ -36,50 +35,35 @@ export function SiteHeader() {
 
 const repo = "https://github.com/rezhanoe/rezhanoe-web";
 const sha = process.env.GIT_SHA ?? "dev";
-const deps: Record<string, string> = { ...pkg.dependencies, ...pkg.devDependencies };
 
-function Cell({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={`bg-background p-4 ${className}`}>
-      <p className="mb-2 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
-      <div className="space-y-1 font-mono text-sm">{children}</div>
-    </div>
-  );
-}
-
-// Colophon: how and where this site is made.
 export function SiteFooter() {
+  const links = [
+    ["LinkedIn", profile.links.linkedin],
+    ["WhatsApp", profile.links.whatsapp],
+    ["Email", `mailto:${profile.email}`],
+    ["GitHub", profile.links.github],
+  ];
   return (
     <footer className="px-2 pb-8">
       <div className="screen-line-top screen-line-bottom mx-auto max-w-3xl border-x border-line">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-4 py-5">
-          <p className="text-2xl font-bold tracking-tight">rezhanoe<span className="text-accent-2">.</span>com</p>
-          <p className="text-sm text-muted-foreground">Built in public, served from a homelab.</p>
+        <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-6">
+          <div className="flex items-center gap-3">
+            <Image src="/logo.png" alt="" width={36} height={36} className="size-9" />
+            <div>
+              <p className="font-semibold">{profile.name}</p>
+              <p className="text-sm text-muted-foreground">{profile.role}</p>
+            </div>
+          </div>
+          <nav aria-label="Contact" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {links.map(([label, href]) => <a key={label} href={href} className="link">{label}</a>)}
+          </nav>
         </div>
-        <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
-          <Cell label="Crafted by"><a href={profile.links.github} className="link">@rezhanoe</a></Cell>
-          <Cell label="Build"><a href={sha === "dev" ? repo : `${repo}/commit/${sha}`} className="link">{sha}</a></Cell>
-          <Cell label="Date"><p>{process.env.BUILD_DATE ?? "local"}</p></Cell>
-          <Cell label="Source"><a href={repo} className="link">GitHub</a></Cell>
-          <Cell label="Stack" className="col-span-2">
-            {(["next", "react", "tailwindcss", "better-auth", "drizzle-orm"] as const).map((n) => <p key={n}>{n}@{deps[n].replace(/^\^/, "")}</p>)}
-          </Cell>
-          <Cell label="Hosted on"><p>Proxmox</p><p>Docker</p><p>Cloudflare Tunnel</p></Cell>
-          <Cell label="Typeface"><p>Geist</p></Cell>
-          <Cell label="Design" className="col-span-2">
-            <p>Brand from my LinkedIn banner</p>
-            <p>Layout after <a href="https://chanhdai.com" className="link">chanhdai.com</a> (MIT)</p>
-          </Cell>
-          <Cell label="Links">
-            <p><a href={profile.links.linkedin} className="link">LinkedIn</a></p>
-            <p><a href={profile.links.whatsapp} className="link">WhatsApp</a></p>
-            <p><a href={profile.links.github} className="link">GitHub</a></p>
-          </Cell>
-          <Cell label="Account">
-            <p><Link href="/login" className="link">Sign in</Link></p>
-            <p className="text-muted-foreground">© {profile.name}</p>
-          </Cell>
-        </div>
+        <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-4 py-3 font-mono text-xs text-muted-foreground">
+          <span className="mr-auto">© {profile.name}</span>
+          <span>Built in public on a homelab</span>
+          <a href={sha === "dev" ? repo : `${repo}/commit/${sha}`} className="link">{sha}</a>
+          <Link href="/login" className="link">Sign in</Link>
+        </p>
       </div>
     </footer>
   );

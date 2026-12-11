@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, FileText, Mail, MapPin, Plane } from "lucide-react";
+import { Briefcase, FileText, Mail, MapPin, Plane } from "lucide-react";
 import { Github, Linkedin } from "@/components/brand-icons";
 import { profile } from "@/content/profile";
 import { education, recognition, skills } from "@/content/cv";
@@ -7,6 +7,7 @@ import { Divider, Panel, Tag } from "@/components/panel";
 import { ProfileHeader } from "@/components/profile-header";
 import { Experience } from "@/components/experience";
 import { Projects } from "@/components/projects";
+import { HireCta } from "@/components/hire-cta";
 
 const overview = [
   { icon: Briefcase, text: `${profile.role} at ${profile.employer}` },
@@ -110,15 +111,7 @@ export default function Home() {
       </Panel>
       <Divider />
 
-      <Panel>
-        <Link href="/contact" className="group flex items-center justify-between gap-4 bg-navy p-6 text-white transition hover:bg-[#13254a]">
-          <span>
-            <span className="block text-xl font-semibold">Hiring for integration or applied AI?</span>
-            <span className="block text-sm text-white/70">LinkedIn or WhatsApp is the fastest way to reach me.</span>
-          </span>
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-navy transition group-hover:translate-x-1"><ArrowRight className="size-5" /></span>
-        </Link>
-      </Panel>
+      <HireCta />
       <div className="h-6 border-x border-line" aria-hidden />
     </>
   );

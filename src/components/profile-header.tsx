@@ -6,7 +6,7 @@ import { profile } from "@/content/profile";
 const nodes = [[20, 78], [44, 22], [62, 92], [70, 50], [96, 40], [104, 62], [128, 18], [132, 70], [148, 36], [154, 8]];
 const edges = [[0, 1], [0, 2], [1, 3], [1, 6], [2, 3], [3, 4], [3, 5], [4, 6], [4, 8], [5, 7], [6, 9], [7, 8], [8, 9], [5, 8], [2, 5]];
 
-function Network({ className }: { className?: string }) {
+export function Network({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 170 100" className={className} aria-hidden>
       {edges.map(([a, b]) => (
