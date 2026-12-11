@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { Spotlight } from "@/components/motion";
 import { Analytics } from "@/components/analytics";
-import { ChatWidget } from "@/components/chat-widget";
+import { ChatWidgetLazy as ChatWidget } from "@/components/chat-widget-lazy";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });

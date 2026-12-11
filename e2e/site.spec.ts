@@ -35,6 +35,7 @@ test("chat widget opens, answers and closes with Esc", async ({ page, isMobile }
   await dialog.getByRole("button", { name: "Is he open to new roles?" }).click();
   // CI has no model behind the API, so the answer is the offline notice; either way a reply bubble appears.
   await expect(dialog.getByText(/open|offline/i).last()).toBeVisible();
+  await expect(page.getByLabel("Your question")).toBeFocused(); // the reply has finished
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(launcher).toBeFocused();
