@@ -1,0 +1,17 @@
+This site is small, but it ships the way I want production systems to ship: every change is tested before it is released, and the release is boring.
+
+## The pipeline
+
+1. I push to `main` on GitHub.
+2. GitHub Actions lints, type-checks and builds a Docker image, then starts that exact image against a throwaway Postgres and runs smoke tests.
+3. Only if the tests pass is the image pushed to the GitHub Container Registry.
+4. A container on my Proxmox homelab pulls the new image every five minutes and restarts.
+5. A Cloudflare Tunnel serves it as rezhanoe.com, so no port is open on my home network.
+
+## Why it matters to me
+
+In GxP manufacturing, a change you cannot reproduce is a change you cannot validate. The same idea scales down: the image that passed the tests is the image that runs, and rolling back is pinning the previous tag.
+
+## What is next
+
+Write-ups on pharma integration: Oracle ERP interfaces, SPC in check weighing, and running a self-hosted LLM gateway.

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/portfolio", "/cv", "/now", "/uses", "/contact", "/login"];
+const pages = ["/", "/portfolio", "/cv", "/blog", "/now", "/uses", "/contact", "/login"];
 // Private addresses must never appear on public pages.
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
 
@@ -20,6 +20,18 @@ test("lab is closed to guests", async () => {
   const html = await (await fetch(base + "/lab")).text();
   assert.match(html, /This area is private/);
   assert.doesNotMatch(html, /Containers|Add a note/);
+});
+
+test("blog post renders with a LinkedIn share link", async () => {
+  const html = await (await fetch(base + "/blog/building-rezhanoe-com")).text();
+  assert.match(html, /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Frezhanoe\.com%2Fblog%2Fbuilding-rezhanoe-com/);
+});
+
+// Cache Components streams, so an unknown slug answers 200 with the not-found page and noindex.
+test("unknown blog post shows not found", async () => {
+  const html = await (await fetch(base + "/blog/nope")).text();
+  assert.match(html, /could not be found/);
+  assert.match(html, /noindex/);
 });
 
 test("health", async () => {

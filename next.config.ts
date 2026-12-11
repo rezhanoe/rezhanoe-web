@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  pageExtensions: ["ts", "tsx", "mdx"],
   cacheComponents: true,
   partialPrefetching: true,
   images: { formats: ["image/avif", "image/webp"] },
@@ -15,4 +17,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Blog posts are .mdx files in src/content/blog, imported by app/blog/[slug].
+export default createMDX({})(nextConfig);

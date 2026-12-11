@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { and, asc, count, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { comment, like } from "@/db/app-schema";
@@ -13,10 +14,21 @@ export function Discussion({ page }: { page: string }) {
   return (
     <section className="screen-line-top screen-line-bottom border-x border-line p-4" aria-label="Discussion">
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading comments…</p>}>
-        <DiscussionBody page={page} />
+        <SafeBody page={page} />
       </Suspense>
     </section>
   );
+}
+
+// A database outage hides the comments, never the page they sit on.
+async function SafeBody({ page }: { page: string }) {
+  try {
+    return await DiscussionBody({ page });
+  } catch (e) {
+    unstable_rethrow(e); // let Next.js prerender signals through
+    console.error("discussion unavailable", e);
+    return <p className="text-sm text-muted-foreground">Comments are unavailable right now.</p>;
+  }
 }
 
 async function DiscussionBody({ page }: { page: string }) {

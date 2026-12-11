@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { Suspense } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { LogIn } from "lucide-react";
 import { getSession, isOwner } from "@/lib/auth";
 import { Github } from "./brand-icons";
@@ -11,6 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 const nav = [
   ["/portfolio", "Portfolio"],
   ["/cv", "CV"],
+  ["/blog", "Blog"],
   ["/now", "Now"],
   ["/uses", "Uses"],
   ["/contact", "Contact"],
@@ -56,7 +58,10 @@ function SignInLink() {
 // Guests sign in to like and comment; the owner gets the lab.
 async function Account() {
   // A database hiccup must never take the header (and so every page) down.
-  const session = await getSession().catch(() => null);
+  const session = await getSession().catch((e) => {
+    unstable_rethrow(e); // let Next.js prerender signals through
+    return null;
+  });
   if (!session) return <SignInLink />;
   const owner = isOwner(session.user);
   const { name, image } = session.user;

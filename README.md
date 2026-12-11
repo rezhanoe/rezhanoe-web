@@ -38,4 +38,5 @@ npm test                                 # smoke test: every page 200, no privat
 - [Deploy](docs/deploy.md)
 - [Auth, comments, likes](docs/auth.md)
 - [Private lab](docs/lab.md)
+- [Blog](docs/blog.md)
 - [Roadmap](docs/roadmap.md)
