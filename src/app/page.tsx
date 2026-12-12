@@ -60,7 +60,7 @@ export default function Home() {
       </Panel>
       <Divider />
 
-      <Panel title="About">
+      <Panel title="About" src="src/content/profile.ts">
         <p className="p-4 leading-relaxed text-pretty">{profile.summary}</p>
         <dl className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
           {profile.stats.map((s) => (
@@ -75,7 +75,7 @@ export default function Home() {
       <Divider />
 
       <section aria-labelledby="integrates" className="border-x border-line">
-        <h2 id="integrates" className="screen-line-bottom py-3 text-center font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">Systems I connect</h2>
+        <h2 id="integrates" className="screen-line-bottom py-3 text-center font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">Systems I Connect</h2>
         <ul className="grid grid-cols-2 sm:grid-cols-3">
           {profile.integrates.map((s) => (
             <li key={s} className="grid h-20 place-items-center border-line text-center text-lg font-semibold tracking-tight text-foreground/80 transition-colors hover:bg-tint hover:text-foreground max-sm:odd:border-r max-sm:nth-[-n+4]:border-b sm:not-nth-[3n]:border-r sm:nth-[-n+3]:border-b">{s}</li>
@@ -84,17 +84,17 @@ export default function Home() {
       </section>
       <Divider />
 
-      <Panel title="Experience" action={<Link href="/cv" className="link text-sm text-muted-foreground">Full CV</Link>}>
+      <Panel title="Experience" src="src/content/cv.ts" action={<Link href="/cv" className="link text-sm text-muted-foreground">Full CV</Link>}>
         <Experience />
       </Panel>
       <Divider />
 
-      <Panel title="Selected work" action={<Link href="/portfolio" className="link text-sm text-muted-foreground">All projects</Link>}>
+      <Panel title="Selected Projects" src="src/content/projects.ts" action={<Link href="/portfolio" className="link text-sm text-muted-foreground">All projects</Link>}>
         <Projects limit={4} />
       </Panel>
       <Divider />
 
-      <Panel title="Stack">
+      <Panel title="Stack" src="src/content/cv.ts">
         <dl className="divide-y divide-line">
           {Object.entries(skills).map(([group, items]) => (
             <div key={group} className="grid gap-2 p-4 sm:grid-cols-[11rem_1fr]">
@@ -106,7 +106,7 @@ export default function Home() {
       </Panel>
       <Divider />
 
-      <Panel title="Education & recognition">
+      <Panel title="Education & Recognition" src="src/content/cv.ts">
         <div className="p-4">
           <p className="font-medium">{education.degree}</p>
           <p className="text-sm text-muted-foreground">{education.school} · {education.period}</p>

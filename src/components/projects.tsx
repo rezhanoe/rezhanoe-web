@@ -2,10 +2,12 @@ import { ArrowUpRight, Bot, Database, FlaskConical, Globe, Network, Scale, Shiel
 import { projects } from "@/content/projects";
 import { ext, Tag } from "./panel";
 import { ProjectArt } from "./project-art";
+import { Discussion } from "./discussion";
 
 const icons = [Scale, Network, FlaskConical, Bot, Database, ShieldCheck, Wrench, Globe];
 
-export function Projects({ limit }: { limit?: number }) {
+// `discuss` adds likes and comments under each project, keyed /portfolio#<art>.
+export function Projects({ limit, discuss }: { limit?: number; discuss?: boolean }) {
   return (
     <ul className="grid sm:grid-cols-2">
       {projects.slice(0, limit).map((p, i) => {
@@ -26,10 +28,16 @@ export function Projects({ limit }: { limit?: number }) {
             <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
           </>
         );
-        const cls = "group block h-full p-4 transition";
+        const cls = "group block flex-1 p-4 transition";
         return (
-          <li key={p.name} className="screen-line-bottom border-line sm:odd:border-r">
+          <li key={p.name} id={p.art} className="screen-line-bottom flex scroll-mt-16 flex-col border-line sm:odd:border-r">
             {p.href ? <a href={p.href} {...ext(p.href)} data-spotlight className={cls}>{body}</a> : <div data-spotlight className={cls}>{body}</div>}
+            {discuss && (
+              <details className="px-4 pb-4">
+                <summary className="cursor-pointer text-sm text-muted-foreground hover:text-foreground">Like &amp; comment</summary>
+                <Discussion page={`/portfolio#${p.art}`} inline />
+              </details>
+            )}
           </li>
         );
       })}

@@ -5,7 +5,7 @@ import { Divider, PageTitle, Panel } from "@/components/panel";
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <>
-      <PageTitle title="Something went wrong" lead="This page hit an error. Trying again usually fixes it." />
+      <PageTitle title="Something Went Wrong" lead="This page hit an error. Trying again usually fixes it." />
       <Divider />
       <Panel>
         <div className="flex flex-wrap gap-3 p-4">

@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { Spotlight } from "@/components/motion";
 import { Analytics } from "@/components/analytics";
 import { ChatWidgetLazy as ChatWidget } from "@/components/chat-widget-lazy";
+import { EditPage } from "@/components/edit-link";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Spotlight />
         <Analytics />
         <ChatWidget />
+        <EditPage />
       </body>
     </html>
   );

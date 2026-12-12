@@ -10,8 +10,8 @@ export default function Portfolio() {
     <>
       <PageTitle title="Portfolio" lead="Work systems are internal to my employer, so they are described here without code or screenshots. Personal and open-source work links to the source." />
       <Divider />
-      <Panel title="Projects">
-        <Projects />
+      <Panel title="Projects" src="src/content/projects.ts">
+        <Projects discuss />
       </Panel>
       <Divider />
       <Discussion page="/portfolio" />

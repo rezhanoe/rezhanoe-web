@@ -10,9 +10,9 @@ export function cleanComment(input: unknown): { ok: true; body: string } | { ok:
   return { ok: true, body };
 }
 
-// Only site paths, so a crafted form cannot attach comments to arbitrary strings.
+// Only site paths, optionally with a section anchor ("/portfolio#ews"), so a crafted form cannot attach comments to arbitrary strings.
 export function cleanPage(input: unknown): string | null {
-  return typeof input === "string" && /^\/[a-z0-9\-/]{0,120}$/.test(input) ? input : null;
+  return typeof input === "string" && /^\/[a-z0-9\-/]{0,120}(#[a-z0-9-]{1,40})?$/.test(input) ? input : null;
 }
 
 // Apprise drops the title field on this hub, so the title goes inside the body.

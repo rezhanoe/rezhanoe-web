@@ -46,7 +46,7 @@ test("unknown blog post is the site's 404", async () => {
   const r = await fetch(base + "/blog/nope");
   const html = await r.text();
   assert.ok([200, 404].includes(r.status), String(r.status));
-  assert.match(html, /Page not found/);
+  assert.match(html, /Page Not Found/);
   assert.match(html, /noindex/);
 });
 
@@ -98,7 +98,7 @@ test("security headers are set", async () => {
 test("unknown pages get the site's 404", async () => {
   const r = await fetch(base + "/no-such-page");
   assert.equal(r.status, 404);
-  assert.match(await r.text(), /Page not found/);
+  assert.match(await r.text(), /Page Not Found/);
 });
 
 test("health", async () => {

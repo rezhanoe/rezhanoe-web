@@ -11,9 +11,10 @@ import { SignInButtons } from "./sign-in";
 import { Scribble } from "./scribble";
 
 // Likes and comments for one page. Dynamic, so it streams in after the static page.
-export function Discussion({ page }: { page: string }) {
+// `inline` drops the ruled frame, for a discussion nested inside another section (one per project).
+export function Discussion({ page, inline }: { page: string; inline?: boolean }) {
   return (
-    <section className="screen-line-top screen-line-bottom border-x border-line p-4" aria-label="Discussion">
+    <section className={inline ? "pt-4" : "screen-line-top screen-line-bottom border-x border-line p-4"} aria-label="Discussion">
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading comments…</p>}>
         <SafeBody page={page} />
       </Suspense>
