@@ -24,12 +24,20 @@ export const projects = [
     summary: "Laboratory testing platform. Phase 1 went live in May 2026; Phase 2 integrates with Oracle over REST and RabbitMQ.",
   },
   {
+    art: "pipeline",
+    name: "AI drafting with human approval",
+    result: "Every AI step approved by a person",
+    tags: ["LangGraph", "FastAPI", "Postgres", "LiteLLM", "CSV / GAMP 5"],
+    summary:
+      "A personal-lab pipeline where AI agents draft requirements, risks and designs, and a person approves each step. A rule-based checker rejects incomplete drafts, every action lands in an append-only audit log, and models are reached only through my own gateway. Pilot on fictional data: partially proven. 229 automated tests, restore-tested database.",
+  },
+  {
     art: "gateway",
     name: "LLM gateway",
     result: "One endpoint for every model",
     tags: ["LiteLLM", "Docker", "Postgres"],
     summary:
-      "An OpenAI-compatible endpoint in front of several models, with a scoped key, rate limits, JSON logs and usage tracking per app, behind a zero-trust edge.",
+      "An OpenAI-compatible endpoint in front of several models, including multimodal ones, with per-app keys limited to allowed models, data-class labels, rate limits, JSON logs and usage tracking, behind a zero-trust edge. Backups are restore-tested.",
   },
   {
     art: "database",

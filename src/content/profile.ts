@@ -4,7 +4,7 @@ export const profile = {
   role: "Software & Integration Engineer",
   headline: "Pharma manufacturing systems · Integration · Applied AI",
   tagline: ["Systems you can validate.", "Integrations you can trust."], // same as the LinkedIn banner
-  motto: "Coding, Brewing, Living", // personal line, handwritten under the name
+  motto: "Brewing, Coding, Living", // personal line, handwritten under the name
   location: "Bekasi (Greater Jakarta), Indonesia",
   employer: "Kalbe Group",
   openTo: "Open to Solution, Integration and AI engineering roles, including relocation",
