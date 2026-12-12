@@ -8,6 +8,7 @@ import { getSession, isOwner } from "@/lib/auth";
 import { siteStats, type Metric } from "@/lib/umami";
 import { Divider, PageTitle, Panel } from "@/components/panel";
 import { deleteNote } from "./actions";
+import { LabChat } from "./lab-chat";
 import { NoteForm } from "./note-form";
 
 export const metadata: Metadata = { title: "Lab", robots: { index: false, follow: false } };
@@ -51,6 +52,8 @@ async function LabBody() {
   const changelog = notes.filter((n) => n.kind === "changelog");
   return (
     <>
+      <Panel title="Ask the lab"><LabChat /></Panel>
+      <Divider />
       <CatalogPanel catalog={catalog} />
       <Divider />
       <Suspense fallback={<Panel title="Visitors"><p className="p-4 text-sm text-muted-foreground">Loading stats…</p></Panel>}>
@@ -132,7 +135,7 @@ function Notes({ title, notes }: { title: string; notes: (typeof labNote.$inferS
 
 function CatalogPanel({ catalog }: { catalog: Awaited<ReturnType<typeof readCatalog>> }) {
   const action = <a href={DASHBOARD} className="font-mono text-xs underline underline-offset-4 hover:text-accent-2">live status ↗</a>;
-  if (!catalog) return <Panel title="Catalog" action={action}><p className="p-4 text-sm text-muted-foreground">No catalog yet. Copy catalog/catalog.json from the homelab repo to {CATALOG}.</p></Panel>;
+  if (!catalog) return <Panel title="Catalog" action={action}><p className="p-4 text-sm text-muted-foreground">No catalog yet. Run python catalog/deploy.py in the homelab repo; it writes {CATALOG}.</p></Panel>;
   const names = new Map(catalog.data.groups.flatMap((g) => g.items.map((i) => [i.id, i.name] as const)));
   return (
     <Panel title="Catalog" action={<span className="flex gap-3 font-mono text-xs text-muted-foreground">updated {catalog.updated.toISOString().slice(0, 10)} {action}</span>}>

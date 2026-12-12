@@ -1,57 +1,32 @@
 "use client";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Sparkles, X } from "lucide-react";
 import { profile } from "@/content/profile";
 import { Linkedin, Whatsapp } from "./brand-icons";
+import { AiAvatar, Bubble, Markdown, Typing, useChat } from "./chat-parts";
 
-type Message = { role: "user" | "assistant"; content: string };
 const KEY = "rezha-chat";
 const GREETING = "Hi, I'm Rezha's assistant. Ask me about his integration work, the GxP systems he has validated, or whether he is open to new roles.";
 const STARTERS = ["What systems has Rezha integrated?", "Which GxP applications has he validated?", "Is he open to new roles?", "Apa pengalaman Rezha dengan Oracle ERP?"];
 
-// Minimal markdown for chat replies: paragraphs, bullet or numbered lists, **bold** and bare links.
-function inline(text: string) {
-  return text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g).map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (/^https?:\/\//.test(part)) return <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="link break-all">{part.replace(/^https?:\/\//, "")}</a>;
-    return <Fragment key={i}>{part}</Fragment>;
-  });
-}
-function Markdown({ text }: { text: string }) {
-  const blocks: ReactNode[] = [];
-  text.split(/\n{2,}/).forEach((block, b) => {
-    const lines = block.split("\n").filter((l) => l.trim());
-    if (lines.length && lines.every((l) => /^\s*([-*]|\d+\.)\s/.test(l))) {
-      const ordered = /^\s*\d+\./.test(lines[0]);
-      const List = ordered ? "ol" : "ul";
-      blocks.push(<List key={b} className={`space-y-1 pl-5 ${ordered ? "list-decimal" : "list-disc marker:text-accent-2"}`}>{lines.map((l, i) => <li key={i}>{inline(l.replace(/^\s*([-*]|\d+\.)\s/, ""))}</li>)}</List>);
-    } else if (lines.length) {
-      blocks.push(<p key={b}>{lines.map((l, i) => <Fragment key={i}>{i > 0 && <br />}{inline(l.replace(/^#+\s/, ""))}</Fragment>)}</p>);
-    }
-  });
-  return <div className="space-y-2">{blocks}</div>;
-}
-
 export function ChatWidget() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [busy, setBusy] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
-  const input = useRef<HTMLTextAreaElement>(null);
+  const { input, messages, setMessages, busy, ask } = useChat("/api/chat");
   const end = useRef<HTMLDivElement>(null);
 
   // Restore this tab's conversation; /#chat (where /ask redirects) opens the panel.
   useEffect(() => {
     const saved = sessionStorage.getItem(KEY);
-    if (saved) setMessages(JSON.parse(saved)); // eslint-disable-line react-hooks/set-state-in-effect
-    if (location.hash === "#chat") setOpen(true);
-  }, []);
+    if (saved) setMessages(JSON.parse(saved));
+    if (location.hash === "#chat") setOpen(true); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [setMessages]);
   useEffect(() => { if (!busy) sessionStorage.setItem(KEY, JSON.stringify(messages)); }, [messages, busy]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [messages, open]);
-  useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  useEffect(() => { if (open) input.current?.focus(); }, [open, input]);
 
   function close() {
     setOpen(false);
@@ -67,29 +42,6 @@ export function ChatWidget() {
     const first = items[0], last = items.at(-1)!;
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-
-  async function ask(question: string) {
-    question = question.trim();
-    if (!question || busy) return;
-    const history: Message[] = [...messages, { role: "user" as const, content: question }].slice(-12);
-    setMessages([...history, { role: "assistant", content: "" }]);
-    setBusy(true);
-    if (input.current) input.current.value = "";
-    let answer = "";
-    const show = (content: string) => setMessages([...history, { role: "assistant", content }]);
-    try {
-      const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: history }) });
-      if (!r.ok || !r.body) throw new Error(await r.text());
-      const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
-      for (let c = await reader.read(); !c.done; c = await reader.read()) show((answer += c.value));
-      if (!answer) show("No answer came back. Please try again.");
-    } catch (e) {
-      show((e as Error).message || "The assistant is offline right now.");
-    } finally {
-      setBusy(false);
-      input.current?.focus();
-    }
   }
 
   if (pathname.startsWith("/lab")) return null;
@@ -166,27 +118,5 @@ export function ChatWidget() {
         </div>
       </div>
     </>
-  );
-}
-
-function AiAvatar({ className }: { className: string }) {
-  return <span className={`grid place-items-center rounded-full bg-linear-to-br from-accent to-accent-2 text-navy ${className}`} aria-hidden><Sparkles className="size-1/2" /></span>;
-}
-
-function Bubble({ role, children }: { role: Message["role"]; children: ReactNode }) {
-  if (role === "user") return <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-navy px-3.5 py-2 whitespace-pre-wrap text-white dark:bg-accent dark:text-navy">{children}</div>;
-  return (
-    <div className="flex items-start gap-2">
-      <AiAvatar className="mt-0.5 size-7 shrink-0" />
-      <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-tint px-3.5 py-2">{children}</div>
-    </div>
-  );
-}
-
-function Typing() {
-  return (
-    <span className="flex gap-1 py-1.5" role="img" aria-label="Typing">
-      {[0, 150, 300].map((d) => <span key={d} className="size-1.5 animate-bounce rounded-full bg-muted-foreground motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />)}
-    </span>
   );
 }

@@ -42,11 +42,22 @@ rm -f "$t"
 
 ## Catalog
 
-The Catalog panel lists every server and service with its function, purpose, tech, host, addresses, access, dependencies, method and docs. It reads `catalog.json` from the same read-only mount. The file is generated in the homelab repo (`catalog/catalog.yaml` → `python catalog/build.py`), which also generates the live status dashboard linked from the panel, so both always show the same entries. To refresh it:
-
-```sh
-# from the homelab repo, after build.py
-pct push <ctid> catalog/catalog.json /opt/stacks/rezhanoe-web/lab/catalog.json --perms 0644
-```
+The Catalog panel lists every server and service with its function, purpose, tech, host, addresses, access, dependencies, method and docs. It reads `catalog.json` from the same read-only mount. The file is generated in the homelab repo (`catalog/catalog.yaml` → `python catalog/build.py`), which also generates the live status dashboard linked from the panel, so both always show the same entries. To refresh it, run `python catalog/deploy.py` in the homelab repo: it builds, copies to the server that runs this site and verifies by hash.
 
 The panel never shows secrets because the catalog holds none: it records where a secret lives, not its value.
+
+## Assistant
+
+"Ask the lab" answers the owner's questions from `catalog.json`, `knowledge.md` (audit log, docs and runbooks from the homelab repo, also written by `catalog/deploy.py`) and the notes above. There is no vector store: the sources fit in the model's context.
+
+- `POST /lab/chat` checks the owner session itself, and Cloudflare Access covers the path as well. The public assistant (`/api/chat`) has its own key and cannot read these files.
+- The sources are sent to the model provider behind LiteLLM. `deploy.py` masks anything that looks like a credential first. Conversations are not stored by this site.
+
+Turn it on: in the LiteLLM admin UI create a **separate** virtual key, limited to one model with at least 128k context, with a budget and an RPM limit. Add to `.env` next to the compose file, then `docker compose up -d`:
+
+```sh
+LAB_LLM_API_KEY=<the virtual key>
+LAB_LLM_MODEL=<model name>
+```
+
+`LLM_URL` is shared with the public assistant.
