@@ -2,16 +2,15 @@
 const arrows = {
   // curls down and to the right, toward what sits below
   down: { viewBox: "0 0 40 36", d: "M4 3c2 12 8 22 26 26", head: "M22 23l8 6-9 4" },
-  // swings back to the left, toward what sits beside it
-  left: { viewBox: "0 0 40 24", d: "M37 6C30 19 16 21 5 14", head: "M12 9l-7 5 8 3" },
-  // the same curl, mirrored: points right
-  right: { viewBox: "0 0 40 24", d: "M37 6C30 19 16 21 5 14", head: "M12 9l-7 5 8 3" },
+  // a short, slightly lifted stroke with an open head; "left" is the same arrow mirrored
+  right: { viewBox: "0 0 40 16", d: "M3 10C13 6 24 5.5 35 8", head: "M29 3.5l6 4.5-7 3.5" },
+  left: { viewBox: "0 0 40 16", d: "M3 10C13 6 24 5.5 35 8", head: "M29 3.5l6 4.5-7 3.5" },
 };
 
 export function Scribble({ children, arrow, className = "" }: { children: React.ReactNode; arrow: keyof typeof arrows; className?: string }) {
   const a = arrows[arrow];
   const svg = (
-    <svg viewBox={a.viewBox} className={{ down: "mt-3 ml-14 h-8 w-9", left: "h-5 w-8", right: "h-6 w-10 -scale-x-100" }[arrow]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox={a.viewBox} className={{ down: "mt-3 ml-14 h-8 w-9", left: "h-4 w-9 -scale-x-100", right: "h-4 w-10" }[arrow]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={a.d} />
       <path d={a.head} />
     </svg>
