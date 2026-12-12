@@ -6,6 +6,8 @@ const base = process.env.BASE_URL ?? "http://localhost:3000";
 const pages = ["/", "/portfolio", "/cv", "/blog", "/now", "/uses", "/contact", "/login", "/blog/building-rezhanoe-com", "/robots.txt", "/sitemap.xml"];
 // Public pages show capabilities, never internals: tooling names, container ids, host:port or topology words.
 const privateInfra = /\bWAHA\b|\bpct (exec|push)\b|\bCT ?1\d\d\b|\b(localhost|\d{1,3}(\.\d{1,3}){3}):\d{2,5}\b|homelab|proxmox|tailscale|claude|anthropic|\/opt\/stacks/i;
+// The WhatsApp button goes through /wa; no page may print a phone number or a wa.me link with one.
+const phone = /wa\.me\/\d|\+?62[\s-]?8\d{2}[\s-]?\d{3,4}[\s-]?\d{3,4}/;
 const privateIp = /\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b/;
 
 for (const path of pages) {
@@ -16,6 +18,7 @@ for (const path of pages) {
     const html = (await res.text()).replace(/^User-agent:.*$/gim, "");
     assert.doesNotMatch(html, privateIp, `private IP leaked on ${path}`);
     assert.doesNotMatch(html, privateInfra, `private infrastructure detail on ${path}`);
+    assert.doesNotMatch(html, phone, `phone number shown on ${path}`);
   });
 }
 
@@ -118,8 +121,14 @@ test("auth API answers with no session", async () => {
   assert.equal(await res.json(), null);
 });
 
-test("contact lists WhatsApp", async () => {
-  assert.match(await (await fetch(base + "/contact")).text(), /wa\.me\/628984455443/);
+test("contact lists WhatsApp through /wa, never the number", async () => {
+  assert.match(await (await fetch(base + "/contact")).text(), /href="\/wa"/);
+});
+
+test("/wa redirects to WhatsApp, or to /contact when the number is not set", async () => {
+  const res = await fetch(base + "/wa", { redirect: "manual" });
+  assert.equal(res.status, 302);
+  assert.match(res.headers.get("location") ?? "", /^https:\/\/wa\.me\/\d+$|\/contact$/);
 });
 
 test("CV is a page, not a public PDF", async () => {

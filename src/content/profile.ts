@@ -18,7 +18,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/rezhanoe",
     github: "https://github.com/rezhanoe",
     instagram: "https://www.instagram.com/rezhanoe",
-    whatsapp: "https://wa.me/628984455443",
+    whatsapp: "/wa", // redirects to wa.me; the number is only in the server .env (WHATSAPP_NUMBER)
   },
   summary:
     "I build and validate GxP systems in pharmaceutical manufacturing: weighing, laboratory and ERP applications connected to ERP, supply-chain and serialization systems through APIs, ETL and message queues. Outside work I run self-hosted infrastructure with an LLM gateway and use AI agents to build, ship and operate software in production.",
