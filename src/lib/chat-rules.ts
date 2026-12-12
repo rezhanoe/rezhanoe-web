@@ -19,13 +19,13 @@ FACTS:
 ${facts}`;
 
 // Validates untrusted chat history from the browser.
-export function cleanMessages(input: unknown): ChatMessage[] | null {
+export function cleanMessages(input: unknown, answerChars = CHAT_LIMITS.chars * 4): ChatMessage[] | null {
   if (!Array.isArray(input) || input.length === 0 || input.length > CHAT_LIMITS.messages) return null;
   const out: ChatMessage[] = [];
   for (const m of input) {
     if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string") return null;
     const content = m.content.trim();
-    if (!content || content.length > CHAT_LIMITS.chars * (m.role === "assistant" ? 4 : 1)) return null;
+    if (!content || content.length > (m.role === "assistant" ? answerChars : CHAT_LIMITS.chars)) return null;
     out.push({ role: m.role, content });
   }
   return out.at(-1)!.role === "user" ? out : null;

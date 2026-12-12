@@ -28,6 +28,11 @@ test("lab is closed to guests", async () => {
   assert.doesNotMatch(html, /Containers|Add a note/);
 });
 
+test("lab assistant is closed to guests", async () => {
+  const r = await fetch(base + "/lab/chat", { method: "POST", redirect: "manual", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: [{ role: "user", content: "hi" }] }) });
+  assert.ok([302, 403].includes(r.status), String(r.status)); // 302 is Cloudflare Access, 403 the app itself
+});
+
 test("blog post renders with a LinkedIn share link", async () => {
   const html = await (await fetch(base + "/blog/building-rezhanoe-com")).text();
   assert.match(html, /linkedin\.com\/sharing\/share-offsite\/\?url=https%3A%2F%2Frezhanoe\.com%2Fblog%2Fbuilding-rezhanoe-com/);
