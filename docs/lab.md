@@ -39,3 +39,14 @@ rm -f "$t"
 # /etc/cron.d/lab-inventory
 */5 * * * * root /usr/local/sbin/lab-inventory-proxmox
 ```
+
+## Catalog
+
+The Catalog panel lists every server and service with its function, purpose, tech, host, addresses, access, dependencies, method and docs. It reads `catalog.json` from the same read-only mount. The file is generated in the homelab repo (`catalog/catalog.yaml` → `python catalog/build.py`), which also generates the live status dashboard linked from the panel, so both always show the same entries. To refresh it:
+
+```sh
+# from the homelab repo, after build.py
+pct push <ctid> catalog/catalog.json /opt/stacks/rezhanoe-web/lab/catalog.json --perms 0644
+```
+
+The panel never shows secrets because the catalog holds none: it records where a secret lives, not its value.
