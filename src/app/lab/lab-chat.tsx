@@ -29,7 +29,7 @@ export function LabChat() {
         <button type="submit" disabled={busy} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent text-navy transition hover:brightness-105 active:scale-95 disabled:opacity-50"><ArrowUp className="size-5" /></button>
       </form>
       <p className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
-        <span>AI-generated from the catalog, audit log, docs and notes. Check before running commands.</span>
+        <span>AI-generated from the catalog, audit log, docs and notes. Answers can take a minute; check before running commands.</span>
         {messages.length > 0 && <button type="button" disabled={busy} onClick={() => setMessages([])} className="underline underline-offset-4 hover:text-foreground disabled:opacity-50">New chat</button>}
       </p>
     </div>

@@ -22,5 +22,6 @@ export async function POST(req: Request) {
   if (!messages) return text("That message couldn't be read. Start a new chat.", 400);
 
   const [catalog, knowledge, notes] = await Promise.all([read("catalog.json"), read("knowledge.md"), db.select().from(labNote).orderBy(desc(labNote.createdAt))]);
-  return streamChat({ key: LAB_LLM_API_KEY, model: LAB_LLM_MODEL, system: labPrompt({ catalog, knowledge, notes }), messages, maxTokens: 2500, timeoutMs: 120_000 });
+  // Reasoning models think inside max_tokens; 2,500 was measured to run out before the first word.
+  return streamChat({ key: LAB_LLM_API_KEY, model: LAB_LLM_MODEL, system: labPrompt({ catalog, knowledge, notes }), messages, maxTokens: 8000, timeoutMs: 120_000 });
 }
