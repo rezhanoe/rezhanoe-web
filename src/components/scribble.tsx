@@ -11,7 +11,7 @@ const arrows = {
 export function Scribble({ children, arrow, className = "" }: { children: React.ReactNode; arrow: keyof typeof arrows; className?: string }) {
   const a = arrows[arrow];
   const svg = (
-    <svg viewBox={a.viewBox} className={{ down: "ml-6 h-8 w-9", left: "h-5 w-8", right: "h-6 w-10 -scale-x-100" }[arrow]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox={a.viewBox} className={{ down: "mt-1.5 ml-14 h-8 w-9", left: "h-5 w-8", right: "h-6 w-10 -scale-x-100" }[arrow]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={a.d} />
       <path d={a.head} />
     </svg>
