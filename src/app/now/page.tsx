@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Now", description: "What Rezha Nugra
 const updated = "December 2026";
 const now = [
   ["At work", "Building eTesting Phase 2: ASP.NET Core and Next.js, with REST and RabbitMQ integration to Oracle ERP."],
-  ["Building with AI", "Agentic engineering: multi-agent coding workflows, an LLM gateway, retrieval over my own documents, and model evaluation with confidence intervals."],
+  ["Building with AI", "A human-approved AI pipeline for regulated software: agents draft, a checker gates, people sign. Now on stage 2, risk and design. Around it: an LLM gateway with per-app keys and model evaluation with confidence intervals."],
   ["Building", "This site, in public: portfolio, blog, comments, analytics and an AI assistant that answers questions about my work, shipped by AI agents under CI."],
 ];
 

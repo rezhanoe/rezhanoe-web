@@ -115,6 +115,17 @@ const arts: Record<string, React.ReactNode> = {
   ),
 };
 
+// AI drafts, a checker gates, the audit log records, a person approves
+arts.pipeline = (
+  <>
+    <line x1="36" y1="48" x2="204" y2="48" className={flow} />
+    <Node x={36} y={48} text="AI draft" w={48} />
+    <Node x={92} y={48} text="check" />
+    <Node x={148} y={48} text="audit" />
+    <Node x={204} y={48} text="human" active />
+  </>
+);
+
 export function ProjectArt({ art }: { art: string }) {
   return (
     <div className="relative overflow-hidden rounded-lg border border-line bg-tint/40 text-muted-foreground">
