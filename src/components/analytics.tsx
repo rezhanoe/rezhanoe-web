@@ -10,7 +10,7 @@ const EVENTS: [RegExp, string][] = [
   [/linkedin\.com\/sharing/, "Share on LinkedIn"],
   [/linkedin\.com/, "LinkedIn"],
   [/github\.com/, "GitHub"],
-  [/wa\.me/, "WhatsApp"],
+  [/wa\.me|^\/wa$/, "WhatsApp"],
   [/^mailto:/, "Email"],
 ];
 
