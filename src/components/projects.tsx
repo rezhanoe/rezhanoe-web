@@ -34,7 +34,7 @@ export function Projects({ limit, discuss }: { limit?: number; discuss?: boolean
             {p.href ? <a href={p.href} {...ext(p.href)} data-spotlight className={cls}>{body}</a> : <div data-spotlight className={cls}>{body}</div>}
             {discuss && (
               <details className="px-4 pb-4">
-                <summary className="cursor-pointer text-sm text-muted-foreground hover:text-foreground">Like &amp; comment</summary>
+                <summary className="inline-flex min-h-6 cursor-pointer items-center py-1 text-sm text-muted-foreground hover:text-foreground">Like &amp; comment</summary>
                 <Discussion page={`/portfolio#${p.art}`} inline />
               </details>
             )}
