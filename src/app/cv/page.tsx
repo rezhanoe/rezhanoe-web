@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "CV", description: "Experience, skill
 export default function CV() {
   return (
     <>
-      <PageTitle title="Curriculum vitae" lead="Eleven years of GxP manufacturing IT at Kalbe Group, from business analyst to system owner." />
+      <PageTitle title="Curriculum vitae" lead="Eleven years of GxP manufacturing IT, from business analyst to system owner." />
       <Panel>
         <a href={profile.links.linkedin} {...ext(profile.links.linkedin)} className="group flex items-center gap-3 p-4 transition hover:bg-tint">
           <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Linkedin className="size-5" /></span>

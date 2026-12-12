@@ -8,7 +8,7 @@ import { AiAvatar, Bubble, Markdown, Typing, useChat } from "./chat-parts";
 
 const KEY = "rezha-chat";
 const GREETING = "Hi, I'm Rezha's assistant. Ask me about his integration work, the GxP systems he has validated, or whether he is open to new roles.";
-const STARTERS = ["What systems has Rezha integrated?", "Which GxP applications has he validated?", "Is he open to new roles?", "Apa pengalaman Rezha dengan Oracle ERP?"];
+const STARTERS = ["What systems has Rezha integrated?", "Which GxP applications has he validated?", "Is he open to new roles?", "Apa pengalaman Rezha dengan integrasi ERP?"];
 
 export function ChatWidget() {
   const pathname = usePathname();
