@@ -22,7 +22,7 @@ const uses: Record<string, string[]> = {
     "C# / .NET and ASP.NET Core, SQL Server and T-SQL",
     "Next.js, React and TypeScript; PostgreSQL with Drizzle",
     "Python for tooling, testing and model evaluation",
-    "Integration: REST, RabbitMQ, ETL, XML / JSON with Oracle ERP and Blue Yonder",
+    "Integration: REST, RabbitMQ, ETL, XML / JSON with ERP and supply-chain systems",
   ],
   "Delivery and platform": [
     "GitHub Actions to GitHub Container Registry, with the release image smoke-tested before publish",

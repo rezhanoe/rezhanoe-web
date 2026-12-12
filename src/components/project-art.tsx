@@ -32,13 +32,13 @@ const arts: Record<string, React.ReactNode> = {
   // ERP hub with data flowing to each system
   erp: (
     <>
-      {[[40, 24, "MES"], [40, 72, "WMS"], [200, 24, "Blue Y."], [200, 72, "Serial."]].map(([x, y, t], i) => (
+      {[[40, 24, "MES"], [40, 72, "WMS"], [200, 24, "Plan"], [200, 72, "Serial."]].map(([x, y, t], i) => (
         <g key={t as string}>
           <line x1="120" y1="48" x2={x} y2={y} className={flow} style={d(i * 0.2)} />
           <Node x={x as number} y={y as number} text={t as string} />
         </g>
       ))}
-      <Node x={120} y={48} w={52} text="Oracle ERP" active />
+      <Node x={120} y={48} w={52} text="ERP" active />
     </>
   ),
   // lab results queued through RabbitMQ
@@ -48,7 +48,7 @@ const arts: Record<string, React.ReactNode> = {
       <line x1="58" y1="48" x2="182" y2="48" className={flow} />
       {[0, 1, 2].map((i) => <rect key={i} x={92 + i * 18} y="40" width="12" height="16" rx="2" className="art-blink fill-accent" style={d(i * 0.4)} />)}
       <text x="120" y="76" textAnchor="middle" style={label}>RabbitMQ</text>
-      <Node x={204} y={48} text="Oracle" active />
+      <Node x={204} y={48} text="ERP" active />
     </>
   ),
   // one endpoint fanning out to several models
@@ -77,7 +77,7 @@ const arts: Record<string, React.ReactNode> = {
       <line x1="76" y1="46" x2="164" y2="46" className={flow} />
       <rect x="76" y="80" width="88" height="5" rx="2.5" className="fill-current" fillOpacity=".15" />
       <rect x="76" y="80" width="88" height="5" rx="2.5" className="art-grow fill-accent-2" />
-      <text x="120" y="74" textAnchor="middle" style={label}>27 days</text>
+      <text x="120" y="74" textAnchor="middle" style={label}>migrated</text>
     </>
   ),
   // the validation lifecycle, ticked in order
