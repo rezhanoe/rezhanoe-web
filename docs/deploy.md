@@ -2,7 +2,8 @@
 
 ```
 git push main ─► GitHub Actions: lint, typecheck, docker build, smoke test on the image
-              └► push ghcr.io/rezhanoe/rezhanoe-web:latest and :sha-<7>
+              └► arm64 build + smoke test on a native arm runner
+              └► push ghcr.io/rezhanoe/rezhanoe-web:latest and :sha-<7> (multi-arch: amd64 + arm64)
 Docker host ─► cron pulls :latest every 5 min, recreates the container if it changed
 Cloudflare Tunnel ─► Nginx Proxy Manager ─► container port 3200
 ```
