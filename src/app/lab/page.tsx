@@ -17,6 +17,16 @@ const LAB_DIR = process.env.LAB_DIR ?? "/app/lab";
 const INVENTORY = `${LAB_DIR}/inventory.tsv`;
 // Written by a cron on the Proxmox host: vmid<TAB>type<TAB>name<TAB>status<TAB>memory per line.
 const PROXMOX = `${LAB_DIR}/proxmox.tsv`;
+// Generated in the homelab repo (catalog/build.py) and copied here; the same source drives the ops dashboard.
+const CATALOG = `${LAB_DIR}/catalog.json`;
+const DASHBOARD = "https://lab.rezhanoe.com";
+
+type CatalogEntry = {
+  id: string; name: string; function: string; access: string;
+  purpose?: string; tech?: string[]; host?: string; location?: string; internal?: string; public?: string;
+  depends_on?: string[]; method?: string; docs?: string[]; status?: string; note?: string;
+};
+type Catalog = { groups: { name: string; items: CatalogEntry[] }[] };
 
 export default function Lab() {
   return (
@@ -36,11 +46,13 @@ async function LabBody() {
   if (!isOwner(session?.user)) {
     return <Panel><p className="p-4 text-muted-foreground">This area is private.</p></Panel>;
   }
-  const [notes, inventory, guests] = await Promise.all([db.select().from(labNote).orderBy(desc(labNote.createdAt)), readTsv(INVENTORY), readTsv(PROXMOX)]);
+  const [notes, inventory, guests, catalog] = await Promise.all([db.select().from(labNote).orderBy(desc(labNote.createdAt)), readTsv(INVENTORY), readTsv(PROXMOX), readCatalog()]);
   const runbooks = notes.filter((n) => n.kind === "runbook");
   const changelog = notes.filter((n) => n.kind === "changelog");
   return (
     <>
+      <CatalogPanel catalog={catalog} />
+      <Divider />
       <Suspense fallback={<Panel title="Visitors"><p className="p-4 text-sm text-muted-foreground">Loading stats…</p></Panel>}>
         <Visitors />
       </Suspense>
@@ -116,6 +128,52 @@ function Notes({ title, notes }: { title: string; notes: (typeof labNote.$inferS
       </ul>
     </Panel>
   );
+}
+
+function CatalogPanel({ catalog }: { catalog: Awaited<ReturnType<typeof readCatalog>> }) {
+  const action = <a href={DASHBOARD} className="font-mono text-xs underline underline-offset-4 hover:text-accent-2">live status ↗</a>;
+  if (!catalog) return <Panel title="Catalog" action={action}><p className="p-4 text-sm text-muted-foreground">No catalog yet. Copy catalog/catalog.json from the homelab repo to {CATALOG}.</p></Panel>;
+  const names = new Map(catalog.data.groups.flatMap((g) => g.items.map((i) => [i.id, i.name] as const)));
+  return (
+    <Panel title="Catalog" action={<span className="flex gap-3 font-mono text-xs text-muted-foreground">updated {catalog.updated.toISOString().slice(0, 10)} {action}</span>}>
+      {catalog.data.groups.map((g) => (
+        <div key={g.name} className="border-b border-line last:border-b-0">
+          <h3 className="px-4 pt-4 font-mono text-xs text-muted-foreground uppercase">{g.name} · {g.items.length}</h3>
+          <ul className="divide-y divide-line">
+            {g.items.map((e) => (
+              <li key={e.id}>
+                <details className="p-4">
+                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                    <span><span className={`mr-2 inline-block size-2 rounded-full ${!e.status || e.status === "ok" ? "bg-emerald-500" : "bg-accent-2"}`} aria-hidden />
+                      <span className="font-medium">{e.name}</span> <span className="text-sm text-muted-foreground">{e.function}</span></span>
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">{e.status && e.status !== "ok" ? `${e.status} · ` : ""}{e.host ?? e.location}</span>
+                  </summary>
+                  <dl className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
+                    {([
+                      ["Purpose", e.purpose], ["Tech", e.tech?.join(", ")], ["Internal", e.internal], ["Access", e.access],
+                      ["Public", e.public && <a href={e.public} className="underline underline-offset-4">{e.public}</a>],
+                      ["Depends on", e.depends_on?.map((d) => names.get(d) ?? d).join(", ")], ["Method", e.method], ["Docs", e.docs?.join(", ")], ["Note", e.note],
+                    ] as const).filter(([, v]) => v).map(([k, v]) => (
+                      <div key={k} className="contents"><dt className="font-mono text-xs text-muted-foreground uppercase">{k}</dt><dd className="break-words">{v}</dd></div>
+                    ))}
+                  </dl>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Panel>
+  );
+}
+
+async function readCatalog() {
+  try {
+    const [text, info] = await Promise.all([readFile(/* turbopackIgnore: true */ CATALOG, "utf8"), stat(/* turbopackIgnore: true */ CATALOG)]);
+    return { data: JSON.parse(text) as Catalog, updated: info.mtime };
+  } catch {
+    return null; // no file yet, or unreadable
+  }
 }
 
 async function readTsv(path: string) {
