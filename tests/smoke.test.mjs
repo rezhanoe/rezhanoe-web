@@ -128,7 +128,7 @@ test("contact lists WhatsApp through /wa, never the number", async () => {
 test("/wa redirects to WhatsApp, or to /contact when the number is not set", async () => {
   const res = await fetch(base + "/wa", { redirect: "manual" });
   assert.equal(res.status, 302);
-  assert.match(res.headers.get("location") ?? "", /^https:\/\/wa\.me\/\d+$|\/contact$/);
+  assert.match(res.headers.get("location") ?? "", /^(https:\/\/wa\.me\/\d+|\/contact)$/);
 });
 
 test("CV is a page, not a public PDF", async () => {
