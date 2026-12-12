@@ -52,7 +52,7 @@ async function LabBody() {
   const changelog = notes.filter((n) => n.kind === "changelog");
   return (
     <>
-      <Panel title="Ask the lab"><LabChat /></Panel>
+      <Panel title="Ask the Lab"><LabChat /></Panel>
       <Divider />
       <CatalogPanel catalog={catalog} />
       <Divider />
@@ -60,7 +60,7 @@ async function LabBody() {
         <Visitors />
       </Suspense>
       <Divider />
-      <Panel title="Proxmox guests" action={guests && <span className="font-mono text-xs text-muted-foreground">updated {guests.updated.toISOString().slice(0, 16).replace("T", " ")} UTC</span>}>
+      <Panel title="Proxmox Guests" action={guests && <span className="font-mono text-xs text-muted-foreground">updated {guests.updated.toISOString().slice(0, 16).replace("T", " ")} UTC</span>}>
         {guests ? (
           <ul className="divide-y divide-line text-sm">
             {guests.rows.map(([vmid, type, name, status, mem]) => (
@@ -99,7 +99,7 @@ async function LabBody() {
         )}
       </Panel>
       <Divider />
-      <Panel title="Add a note"><NoteForm /></Panel>
+      <Panel title="Add a Note"><NoteForm /></Panel>
       <Divider />
       <Notes title="Runbooks" notes={runbooks} />
       <Divider />

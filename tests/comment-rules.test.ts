@@ -16,7 +16,8 @@ test("empty, non-string and too-long comments are rejected", () => {
 test("only site paths are accepted as pages", () => {
   assert.equal(cleanPage("/portfolio"), "/portfolio");
   assert.equal(cleanPage("/blog/my-post-1"), "/blog/my-post-1");
-  for (const bad of ["portfolio", "https://evil.com", "/a b", "/<script>", null, "/" + "a".repeat(200)]) assert.equal(cleanPage(bad), null);
+  assert.equal(cleanPage("/portfolio#ews"), "/portfolio#ews");
+  for (const bad of ["portfolio", "https://evil.com", "/a b", "/<script>", "/portfolio#", "/p#a#b", "/p#<x>", null, "/" + "a".repeat(200)]) assert.equal(cleanPage(bad), null);
 });
 
 test("notification carries the title inside the body", () => {

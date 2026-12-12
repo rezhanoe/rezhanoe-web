@@ -12,6 +12,8 @@ The personal site of **Rezha Nugraha**, Software & Integration Engineer in pharm
 - **Blog** written in MDX, with drafts reviewable at their URL, a LinkedIn share button and per-post view counts.
 - **Guest sign-in** with GitHub or Google to like and comment; owner sign-in with a passkey.
 - **Rezha's Assistant**, a chat widget on every page that answers questions about my work. It is grounded only in this site's content, streams its replies, is rate limited, and stores nothing.
+- **Owner edit links**: signed in as the owner, every section shows *Edit* (its content file) and every page *Edit this page* (titles and layout), opening GitHub's web editor; a commit there goes through CI like any change.
+- **Likes and comments** per page and per project.
 - **Private lab** for the owner: operational notes and runbooks, with secrets refused at save time.
 - **Privacy-friendly analytics**: cookieless, first-party, honours Do Not Track.
 

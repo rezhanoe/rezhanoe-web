@@ -1,11 +1,13 @@
-// Ruled panel layout, adapted from chanhdai.com (MIT).
-export function Panel({ title, id, children, action }: { title?: string; id?: string; children: React.ReactNode; action?: React.ReactNode }) {
+import { EditLink } from "./edit-link";
+
+// Ruled panel layout, adapted from chanhdai.com (MIT). `src` = the content file behind this section (owner sees an Edit link).
+export function Panel({ title, id, children, action, src }: { title?: string; id?: string; children: React.ReactNode; action?: React.ReactNode; src?: string }) {
   return (
     <section id={id} className="screen-line-top screen-line-bottom scroll-mt-16 border-x border-line">
       {title && (
         <header className="screen-line-bottom flex items-end justify-between gap-4 px-4 pt-6 pb-2">
           <h2 className="text-3xl font-semibold tracking-tight">{title}</h2>
-          {action}
+          {(action || src) && <span className="flex items-center gap-3">{action}{src && <EditLink file={src} />}</span>}
         </header>
       )}
       {children}

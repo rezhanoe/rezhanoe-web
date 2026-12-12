@@ -4,7 +4,7 @@ import { Divider, PageTitle, Panel } from "@/components/panel";
 export default function NotFound() {
   return (
     <>
-      <PageTitle title="Page not found" lead="This page doesn't exist or has moved." />
+      <PageTitle title="Page Not Found" lead="This page doesn't exist or has moved." />
       <Divider />
       <Panel>
         <div className="flex flex-wrap gap-3 p-4">
