@@ -34,8 +34,6 @@ export default function Home() {
       <Divider />
 
       <Panel>
-        <div className="relative">
-        <Scribble arrow="downLeft" className="absolute bottom-0 left-[30%] max-md:hidden">follow me</Scribble>
         <ul className="space-y-2.5 p-4 text-sm">
           {overview.map(({ icon: Icon, text, href }) => (
             <li key={text} className="flex items-center gap-3">
@@ -44,8 +42,9 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        </div>
-        <div className="grid grid-cols-2 gap-px border-t border-line bg-line md:grid-cols-4">
+        {/* narrow screens: no gutter, so the note sits in its own line above LinkedIn */}
+        <Scribble arrow="down" className="-mt-2 px-4 pb-1 min-[1100px]:hidden">follow me</Scribble>
+        <div className="relative grid grid-cols-2 gap-px border-t border-line bg-line md:grid-cols-4">
           {socials.map(({ icon: Icon, label, handle, href }) => (
             <a key={label} href={href} {...ext(href)} data-spotlight className="group flex min-w-0 items-center gap-3 bg-background p-4 transition hover:bg-tint">
               <span className="grid size-10 place-items-center rounded-lg bg-navy text-accent transition group-hover:-translate-y-0.5"><Icon className="size-5" /></span>
@@ -55,6 +54,8 @@ export default function Home() {
               </span>
             </a>
           ))}
+          {/* wide screens: out in the left gutter, pointing into the LinkedIn card */}
+          <Scribble arrow="right" className="absolute top-1/2 right-full mr-1 -translate-y-1/2 whitespace-nowrap max-[1099px]:hidden">follow me</Scribble>
         </div>
       </Panel>
       <Divider />
