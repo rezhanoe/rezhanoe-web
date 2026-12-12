@@ -35,7 +35,7 @@ export default function Home() {
 
       <Panel>
         <div className="relative">
-        <Scribble arrow="down" className="absolute right-6 bottom-0 max-md:hidden">follow me</Scribble>
+        <Scribble arrow="downLeft" className="absolute bottom-0 left-[30%] max-md:hidden">follow me</Scribble>
         <ul className="space-y-2.5 p-4 text-sm">
           {overview.map(({ icon: Icon, text, href }) => (
             <li key={text} className="flex items-center gap-3">
